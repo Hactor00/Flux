@@ -456,6 +456,13 @@ impl TorrentManager {
         self.import_bytes(&bytes).await
     }
     pub(crate) async fn import_bytes(&self, bytes: &[u8]) -> Result<String> {
+        ensure!(
+            !bytes.is_empty() && bytes.len() <= MAX_METAINFO,
+            "Torrent metadata exceeds the supported size"
+        );
+        if metainfo_version(bytes)?.is_some() {
+            crate::runtime::ensure("FluxTorrentBridge.dll").await?;
+        }
         validate_metainfo(bytes)?;
         let id = uuid::Uuid::new_v4().to_string();
         self.save_metainfo(&id, bytes).await?;
@@ -554,7 +561,7 @@ impl TorrentManager {
             );
             bytes.extend_from_slice(&chunk);
         }
-        validate_metainfo(&bytes)?;
+        inspect_bytes_with_runtime(&bytes).await?;
         Ok(AddTorrent::from_bytes(bytes))
     }
     pub async fn run(
@@ -711,6 +718,7 @@ impl TorrentManager {
         events: &broadcast::Sender<Progress>,
         cancel: &CancellationToken,
     ) -> Result<()> {
+        crate::runtime::ensure("FluxTorrentBridge.dll").await?;
         let session = {
             let mut native = self.native.lock().await;
             if let Some(session) = &*native {
@@ -1068,7 +1076,17 @@ pub(crate) fn inspect_bytes(bytes: &[u8]) -> Result<Vec<TorrentFile>> {
 }
 
 pub(crate) async fn inspect_file(path: &Path) -> Result<Vec<TorrentFile>> {
-    inspect_bytes(&read_bounded(path).await?)
+    inspect_bytes_with_runtime(&read_bounded(path).await?).await
+}
+pub(crate) async fn inspect_bytes_with_runtime(bytes: &[u8]) -> Result<Vec<TorrentFile>> {
+    ensure!(
+        !bytes.is_empty() && bytes.len() <= MAX_METAINFO,
+        "Torrent metadata exceeds the supported size"
+    );
+    if metainfo_version(bytes)?.is_some() {
+        crate::runtime::ensure("FluxTorrentBridge.dll").await?;
+    }
+    inspect_bytes(bytes)
 }
 
 fn files_from_native(
@@ -1252,7 +1270,7 @@ async fn read_bounded(path: &Path) -> Result<Bytes> {
         bytes.len() <= MAX_METAINFO,
         "Torrent metadata exceeds eight MiB"
     );
-    validate_metainfo(&bytes)?;
+    inspect_bytes_with_runtime(&bytes).await?;
     Ok(bytes.into())
 }
 

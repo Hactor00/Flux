@@ -1,10 +1,11 @@
+import { cliPath } from "./test-cli.mjs";
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 const [mode,binary,data,downloads,record] = process.argv.slice(2);
-async function cli(args){return await new Promise((resolve,reject)=>{const child=spawn(join(binary,'flux-cli.exe'),['--data',data,'--output',downloads,...args],{windowsHide:true});let out='',error='';child.stdout.on('data',b=>out+=b);child.stderr.on('data',b=>error+=b);child.on('error',reject);child.on('exit',code=>code===0?resolve(out):reject(Error(error)));});}
+async function cli(args){return await new Promise((resolve,reject)=>{const child=spawn(cliPath(binary),['--data',data,'--output',downloads,...args],{windowsHide:true});let out='',error='';child.stdout.on('data',b=>out+=b);child.stderr.on('data',b=>error+=b);child.on('error',reject);child.on('exit',code=>code===0?resolve(out):reject(Error(error)));});}
 if(mode==='create') {
  const payload=Buffer.alloc(4096,37);
  const server=createServer((req,res)=>{res.writeHead(200,{'Content-Type':'application/octet-stream','Content-Length':payload.length});res.end(payload);});

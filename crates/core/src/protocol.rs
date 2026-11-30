@@ -353,7 +353,7 @@ pub async fn serve(
                 let engine = engine.clone(); let token = token.clone();
                 peers.spawn(async move {
                     let mut presence = None;
-                    let result = tokio::time::timeout(std::time::Duration::from_secs(120), async {
+                    let result = tokio::time::timeout(std::time::Duration::from_secs(480), async {
                         let frame = read_frame(&mut stream).await?.ok_or_else(|| anyhow::anyhow!("Empty request"))?;
                         let input: AuthenticatedRequest = serde_json::from_slice(&frame)?;
                         ensure!(input.token.len() == token.len() && input.token.bytes().zip(token.bytes()).fold(0u8, |a, (b, c)| a | (b ^ c)) == 0, "Authentication failed");

@@ -11,7 +11,8 @@ import { renewSource } from "./healing.js";
 import { refreshCredentials } from "./session.js";
 import { preferredLocale } from "./locale.js";
 import { attachmentFilename, isAttachment } from "./download-capture.js";
-import { ReleaseChecker } from "./release-update.js";
+import { ReleaseChecker, compareVersions } from "./release-update.js";
+import { capturedYoutube, completeMediaUrl } from "./captured-media.js";
 
 const bridge = new NativeBridge();
 const releaseChecker = new ReleaseChecker(api.storage.local);
@@ -168,7 +169,7 @@ let interceptionGate = Promise.resolve();
 let linksGate = Promise.resolve();
 let manifestGate = Promise.resolve();
 let interceptEnabled = true;
-let nativeEnabled = !isGecko(api);
+let nativeEnabled = false;
 const preferencesReady = api.storage.local
   .get("interceptDownloads")
   .then(async (value) => {
@@ -321,6 +322,10 @@ function capture(
   frameId,
   source = "network",
 ) {
+  try {
+    url = completeMediaUrl(url);
+    if (!url) return;
+  } catch { return; }
   const kind = mediaKind(url, contentType);
   if (tabId < 0 || !kind) return;
   mediaGate = mediaGate
@@ -385,7 +390,7 @@ api.tabs.onRemoved.addListener((tabId) => {
   ]);
 });
 api.tabs.onUpdated.addListener((tabId, change) => {
-  if (change.status === "loading")
+  if (change.status === "loading" || change.url)
     void api.storage.session.remove([
       `media:${tabId}`,
       `links:${tabId}`,
@@ -416,9 +421,10 @@ async function refreshMenus() {
     contexts: ["page"],
   });
 }
-api.storage.onChanged.addListener((changes, area) => {
-  if (area === "local" && changes.nativeConsent && isGecko(api)) {
-    nativeEnabled = changes.nativeConsent.newValue === true;
+api.storage.onChanged.addListener(async (changes, area) => {
+  if (area === "local" && (changes.nativeConsent || changes.integrationEnabled)) {
+    nativeEnabled = await nativeAllowed(api);
+    if (nativeEnabled) void announceConnection();
     if (!nativeEnabled) {
       bridge.disconnect();
       clearInterval(healingTimer);
@@ -620,10 +626,11 @@ api.runtime.onMessage.addListener((message, sender, respond) => {
     if (message.type === "preferences") {
       const stored = await api.storage.local.get([
         "showMediaButtons",
+        "integrationEnabled",
         "locale",
       ]);
       return {
-        showMediaButtons: stored.showMediaButtons ?? true,
+        showMediaButtons: await nativeAllowed(api) && (stored.showMediaButtons ?? true),
         locale: preferredLocale(api, stored.locale),
       };
     }
@@ -709,7 +716,30 @@ api.runtime.onMessage.addListener((message, sender, respond) => {
         ),
       });
     }
-    if (message.type === "resolve")
+    if (message.type === "resolve") {
+      const tabId = sender.tab?.id ?? message.tabId;
+      const frameId = sender.frameId ?? 0;
+      await mediaGate;
+      const stored = await api.storage.session.get(`media:${tabId}`);
+      const candidates = (stored[`media:${tabId}`] || []).filter(x => x.frameId === frameId);
+      const host = new URL(message.url).hostname;
+      if (/(^|\.)(youtube\.com|youtu\.be)$/.test(host)) {
+        const captured = capturedYoutube(candidates);
+        if (captured.formats.some(format => !format.audio_only)) return { ...captured, title:message.title || "YouTube", captured:true, subtitles:[],chapters:[] };
+      }
+      if (/(^|\.)(x\.com|twitter\.com)$/.test(host)) {
+        const manifests = candidates.filter(x => x.kind === "hls" && /(^|\.)video\.twimg\.com$/.test(new URL(x.url).hostname));
+        const manifest = message.mediaId && /^\d{1,30}$/.test(message.mediaId)
+          ? manifests.find(x => new URL(x.url).pathname.includes(`/${message.mediaId}/`))
+          : manifests.length === 1 ? manifests[0] : null;
+        if (manifest) {
+          try {
+            const resolved = await bridge.request("resolve_manifest", { url:manifest.url, referer:message.url, protected_credentials:await resolverCredentials(tabId,manifest.url,frameId) });
+            return { ...resolved, title:message.title || "X", captured:true, native_manifest:true };
+          } catch { /* A stale manifest may still be resolved from the post. */ }
+        }
+        if (!/\/status\/\d+/.test(new URL(message.url).pathname)) throw new Error("Open the video's post or play the video, then try again. / Videonun gönderisini açın veya videoyu oynatıp tekrar deneyin.");
+      }
       return bridge.request("resolve", {
         url: message.url,
         protected_credentials: await resolverCredentials(
@@ -718,6 +748,7 @@ api.runtime.onMessage.addListener((message, sender, respond) => {
           sender.frameId ?? 0,
         ),
       });
+    }
     if (message.type === "resolve-collection") {
       if (sender.tab)
         throw new Error("Collection resolution requires extension UI");
@@ -831,6 +862,11 @@ api.runtime.onMessage.addListener((message, sender, respond) => {
       return true;
     }
     if (message.type === "enqueue") {
+      if (["m4a","opus"].includes(message.options?.media?.container)) {
+        const page = await bridge.request("list_page", {offset:0,limit:1,probe:true});
+        if (page.desktop_version && compareVersions(page.desktop_version,"3.0.0") === -1)
+          throw new Error("Update Flux desktop to 3.0.0 to use M4A/Opus audio export. / M4A/Opus için masaüstü Flux uygulamasını 3.0.0 sürümüne güncelleyin.");
+      }
       const tabId = sender.tab?.id ?? message.options?.tabId;
       if (message.options?.media) {
         for (const key of ["manifest_video_id", "manifest_audio_id"])

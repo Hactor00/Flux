@@ -107,6 +107,11 @@ pub fn show(
             440.0
         },
     )
+    .data_directory(
+        flux_core::default_data_directory()
+            .map_err(|e| e.to_string())?
+            .join("webview"),
+    )
     .transparent(true)
     .background_color(tauri::window::Color(20, 22, 28, 255))
     .focused(true)

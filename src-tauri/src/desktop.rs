@@ -40,6 +40,24 @@ pub fn installation_mode() -> &'static str {
     }
 }
 #[tauri::command]
+pub async fn preview_destination(
+    filename: String,
+    directory: std::path::PathBuf,
+    state: State<'_, Backend>,
+) -> Result<String, String> {
+    state
+        .engine
+        .preview_destination(filename, directory)
+        .await
+        .map_err(error)
+}
+#[tauri::command]
+pub fn open_project_page(app: tauri::AppHandle) -> Result<(), String> {
+    app.opener()
+        .open_url("https://fluxdownload.org", None::<&str>)
+        .map_err(error)
+}
+#[tauri::command]
 pub fn open_release_page(app: tauri::AppHandle) -> Result<(), String> {
     app.opener()
         .open_url(
@@ -429,6 +447,16 @@ pub fn setup(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
     app.manage(crate::power::PowerState::default());
     let data = flux_core::default_data_directory()?;
     let first_install = !data.join("tasks.sqlite").exists();
+    let config = app
+        .config()
+        .app
+        .windows
+        .first()
+        .ok_or("Missing main window configuration")?
+        .clone();
+    tauri::WebviewWindowBuilder::from_config(app, &config)?
+        .data_directory(data.join("webview"))
+        .build()?;
     app.manage(crate::statistics::Statistics::open(data.clone())?);
     let integration = crate::integration::BrowserIntegration::new(data.clone());
     app.manage(integration.clone());

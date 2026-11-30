@@ -616,8 +616,11 @@ pub(crate) fn validate(request: &DownloadRequest) -> anyhow::Result<()> {
             validate_url(segment)?;
         }
         anyhow::ensure!(
-            matches!(media.container.as_str(), "mp4" | "mkv" | "mp3" | "mka"),
-            "Media container must be mp4, mkv, mp3 or mka"
+            matches!(
+                media.container.as_str(),
+                "mp4" | "mkv" | "mp3" | "mka" | "m4a" | "opus"
+            ),
+            "Media container must be mp4, mkv, mp3, mka, m4a or opus"
         );
         anyhow::ensure!(
             media.subtitles.len() <= 32,
@@ -630,7 +633,7 @@ pub(crate) fn validate(request: &DownloadRequest) -> anyhow::Result<()> {
         );
         anyhow::ensure!(
             media.subtitle_mode != SubtitleMode::Embed
-                || !matches!(media.container.as_str(), "mp3" | "mka"),
+                || !matches!(media.container.as_str(), "mp3" | "mka" | "m4a" | "opus"),
             "Subtitles cannot be embedded in audio-only output"
         );
         let mut tracks = std::collections::HashSet::new();

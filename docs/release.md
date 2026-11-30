@@ -2,7 +2,7 @@
 
 The release workflow builds Windows x64 on a GitHub-hosted runner. Tags must match the version in `package.json`. Manual runs produce artifacts by default; publication creates a draft GitHub release.
 
-The current release is **2.4.4**, with a Windows x64 installer/portable runtime and a Linux x86_64 RPM. Keep both README files, package versions, extension manifests and `docs/releases/v2.4.4.md` aligned. Historical documents retain their original version and evidence dates. The [Linux build and platform guide](release-2.4.md) describes RPM dependencies, installation and validation.
+The current release is **3.0.0**, with a Windows x64 installer/portable runtime and a Linux x86_64 RPM. Keep both README files, package versions, extension manifests and `docs/releases/v3.0.0.md` aligned. Historical documents retain their original version and evidence dates. The [Linux build and platform guide](release-2.4.md) describes RPM dependencies, installation and validation.
 
 ## Clean build
 
@@ -57,7 +57,7 @@ Repository variables:
 
 Alternatively select the `sign` input in a manual run. A requested signed build fails when configuration is missing. It never silently labels an unsigned package as signed.
 
-The unsigned package is uploaded as an immutable GitHub artifact. `SignPath/github-action-submit-signing-request@v2` submits its artifact ID and waits for completion. The artifact configuration must handle the NSIS container and portable ZIP, signing the owned application binaries inside each: `flux-desktop.exe`, `flux-cli.exe` and `flux-native-host.exe`. Configure nested NSIS signing in SignPath so installed executables are signed as well as the outer installer. Keep third-party files and licenses intact.
+The unsigned package is uploaded as an immutable GitHub artifact. `SignPath/github-action-submit-signing-request@v2` submits its artifact ID and waits for completion. The artifact configuration must handle the NSIS container and portable ZIP, signing the owned application binaries inside each: `flux-desktop.exe` and `flux-native-host.exe`. Configure nested NSIS signing in SignPath so installed executables are signed as well as the outer installer. Keep third-party files and licenses intact.
 
 The finalization script requires valid Authenticode signatures on the returned installer and owned portable executables. It recomputes checksums after signing and records the signing state in `release-info.json`. Signing credentials are unavailable to pull-request workflows.
 
@@ -66,3 +66,8 @@ The finalization script requires valid Authenticode signatures on the returned i
 Only source-controlled release commits built on GitHub-hosted runners enter the signing workflow. SignPath approval roles and production certificate access belong to the project's designated maintainers. Use a review policy for production signing. Downloaded dependencies use pinned source versions and SHA-256 checks. Signing does not imply that every download source or third-party program is safe.
 
 Reference: [SignPath GitHub integration](https://docs.signpath.io/trusted-build-systems/github).\n
+## 3.0 lightweight Windows distribution
+
+Use the immutable current media workflow artifact. `package-runtime.ps1` creates media, extractor and torrent ZIPs and embeds their exact file hashes before compiling the app/native host. Publish these with the signed installer, signed portable ZIP and latest.json. Optional tools are checked before atomic installation in the versioned cache. The developer CLI stays out of Windows product packages.
+
+Installed Windows 2.7.0 upgrades through the unchanged verification key. Portable 3.0 verifies signed updates and replaces application files while retaining Data and Downloads. Older portable binaries need one manual migration. Linux RPM uses system media dependencies and the distribution's Node 24 runtime.

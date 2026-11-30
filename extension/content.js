@@ -146,6 +146,10 @@
     const sourcePage = location.href;
     const videoSource = video.currentSrc || video.src;
     const isProvider = provider();
+    const isX = /(^|\.)(x\.com|twitter\.com)$/.test(location.hostname);
+    const post = isX ? video.closest("article")?.querySelector('a[href*="/status/"]')?.href : null;
+    const providerPage = post || sourcePage;
+    const mediaId = isX ? video.poster?.match(/(?:ext_tw_video_thumb|amplify_video_thumb)\/(\d+)/)?.[1] : null;
     const key = isProvider
       ? JSON.stringify([sourcePage, videoSource])
       : JSON.stringify([
@@ -158,15 +162,17 @@
     const promise = (async () => {
       if (isProvider) {
         try {
-          const resolved = await send({ type: "resolve", url: sourcePage });
+          const resolved = await send({ type: "resolve", url: providerPage, title:title(), mediaId });
           if (!resolved?.formats?.length) throw new Error(t("noMedia"));
           return {
             title: resolved.title,
             pageUrl: sourcePage,
-            provider: true,
+            provider: !resolved.captured,
+            providerUrl:providerPage,
             videoSource,
             choices: resolved.formats.map((format) => ({
               ...format,
+              native_manifest: !!resolved.native_manifest,
               audio_tracks: resolved.audio_tracks || [],
               subtitles: resolved.subtitles || [],
               chapters: resolved.chapters || [],
@@ -597,7 +603,7 @@
     quality.setAttribute("aria-label", t("quality"));
     const output = document.createElement("select");
     output.setAttribute("aria-label", t("container"));
-    for (const format of ["mp4", "mkv", "mp3"])
+    for (const format of ["mp4", "mkv", "mp3", "m4a", "opus", "mka"])
       output.add(new Option(format.toUpperCase(), format));
     const audioChoice = document.createElement("select");
     audioChoice.setAttribute("aria-label", t("audioTrack"));
@@ -687,9 +693,9 @@
     function refreshTracks() {
       const selected = choices[Number(quality.value)];
       if (!selected) return;
-      if (selected.audio_only) output.value = "mp3";
+      if (selected.audio_only && !["mp3","m4a","opus","mka"].includes(output.value)) output.value = "mp3";
       for (const option of output.options)
-        option.disabled = selected.audio_only && option.value !== "mp3";
+        option.disabled = selected.audio_only && !["mp3","m4a","opus","mka"].includes(option.value);
       audioChoice.replaceChildren(
         new Option(t("originalAudio"), ""),
         ...(selected.audio_tracks || []).map(
@@ -717,7 +723,7 @@
         ),
       );
       subtitleChoice.hidden =
-        output.value === "mp3" || !selected.subtitles?.length;
+        ["mp3","m4a","opus","mka"].includes(output.value) || !selected.subtitles?.length;
       schedule();
     }
     quality.addEventListener("change", refreshTracks);
@@ -741,8 +747,9 @@
           audioChoice.value === ""
             ? null
             : selected.audio_tracks?.[Number(audioChoice.value)];
+        const audioOnly = ["mp3","m4a","opus","mka"].includes(container);
         const subtitles =
-          container === "mp3" || subtitleChoice.value === ""
+          audioOnly || subtitleChoice.value === ""
             ? []
             : [selected.subtitles[Number(subtitleChoice.value)]];
         const filename =
@@ -751,7 +758,7 @@
           container;
         await send({
           type: "enqueue",
-          url: selected.url,
+          url: audioOnly ? audioTrack?.url || selected.audio_url || selected.url : selected.url,
           options: {
             nativeManifest: !!selected.native_manifest,
             filename,
@@ -760,7 +767,7 @@
               kind: selected.kind || "file",
               provider: sourceContext.provider
                 ? {
-                    url: sourceContext.pageUrl,
+                    url: sourceContext.providerUrl || sourceContext.pageUrl,
                     format_id: selected.id,
                     audio_format_id: audioTrack?.id || null,
                     height: selected.height || null,
@@ -768,10 +775,10 @@
                 : null,
               container,
               audio_url:
-                selected.kind === "dash" && selected.native_manifest
+                audioOnly || (selected.kind === "dash" && selected.native_manifest)
                   ? null
                   : audioTrack?.url || selected.audio_url || null,
-              audio_stream: audioTrack?.index ?? selected.audio_stream ?? null,
+              audio_stream: audioOnly && (audioTrack?.url || selected.audio_url) ? null : audioTrack?.index ?? selected.audio_stream ?? null,
               subtitles,
               subtitle_mode: subtitles.length ? "embed" : "none",
               chapters: selected.chapters || [],
@@ -951,6 +958,9 @@
       dictionary = words;
       showMediaButtons = preferences?.showMediaButtons ?? true;
       api.storage?.onChanged?.addListener((changes, area) => {
+        if (area === "local" && (changes.integrationEnabled || changes.nativeConsent)) {
+          void send({type:"preferences"}).then(value => { showMediaButtons = value.showMediaButtons; schedule(); }).catch(() => {});
+        }
         if (area === "local" && changes.showMediaButtons) {
           showMediaButtons = changes.showMediaButtons.newValue ?? true;
           if (showMediaButtons) {

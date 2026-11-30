@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Hactor00/Flux/releases/tag/v2.7.0"><img alt="Flux 2.7.0" src="https://img.shields.io/badge/release-2.7.0-bda8ff"></a>
+  <a href="https://github.com/Hactor00/Flux/releases/tag/v3.0.0"><img alt="Flux 3.0.0" src="https://img.shields.io/badge/release-3.0.0-bda8ff"></a>
   <a href="https://github.com/Hactor00/Flux/actions/workflows/ci.yml"><img alt="Validation" src="https://github.com/Hactor00/Flux/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <img alt="Windows and Linux" src="https://img.shields.io/badge/platform-Windows_%7C_Linux-0078D4">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-84d6ba"></a>
@@ -18,7 +18,7 @@
 
 <p align="center">
   <strong>English</strong> · <a href="README.tr.md">Türkçe</a><br>
-  <a href="#download">Download</a> · <a href="#whats-new-in-270">What's new</a> · <a href="#features">Features</a> · <a href="#installation">Installation</a> · <a href="#validation">Validation</a> · <a href="#development">Development</a>
+  <a href="#download">Download</a> · <a href="#whats-new-in-300">What's new</a> · <a href="#features">Features</a> · <a href="#installation">Installation</a> · <a href="#validation">Validation</a> · <a href="#development">Development</a>
 </p>
 
 Flux combines segmented HTTP transfers, accessible video/audio capture, native BitTorrent, a persistent local history and separate desktop approval windows. It is built with Tauri 2, React 19, Tokio and SQLite WAL. The name refers to flow: files and media moving from your browser into your download queue.
@@ -27,7 +27,7 @@ Flux combines segmented HTTP transfers, accessible video/audio capture, native B
 
 ## Download
 
-**Current release: [Flux 2.7.0](https://github.com/Hactor00/Flux/releases/tag/v2.7.0), Windows x64 and Linux x86_64 (RPM).**
+**Current release: [Flux 3.0.0](https://github.com/Hactor00/Flux/releases/tag/v3.0.0), Windows x64 and Linux x86_64 (RPM).**
 
 [Code signing policy](docs/code-signing-policy.md) · [Privacy policy](docs/browser-stores.md#privacy-disclosure-for-store-listings)
 
@@ -36,7 +36,7 @@ Flux combines segmented HTTP transfers, accessible video/audio capture, native B
 | Browser | Official store |
 | --- | --- |
 | Chrome, Edge and Brave | **[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/flux-download-manager/okimieponfbegjhmfdnnefnddofooipk)** |
-| Firefox | **[Mozilla Add-ons](https://addons.mozilla.org/firefox/addon/flux-download-manager/)** — review pending |
+| Firefox | **[Mozilla Add-ons](https://addons.mozilla.org/firefox/addon/flux-download-manager/)** — updates are reviewed independently |
 
 The official stores review updates independently. Check the listing for the currently approved version. Flux desktop 2.6.0 or later authorizes both Firefox distribution identities on Windows and Linux. Install and launch the desktop app as well; the extension requires it.
 
@@ -46,27 +46,28 @@ Store-installed extensions receive approved updates through the browser. The ZIP
 
 | Package | Purpose |
 | --- | --- |
-| **[Windows installer](https://github.com/Hactor00/Flux/releases/download/v2.7.0/Flux_2.7.0_x64-setup.exe)** | Recommended; per-user installation and automatic native-host registration |
-| **[Linux RPM](https://github.com/Hactor00/Flux/releases/download/v2.7.0/Flux-2.7.0-linux-x86_64.rpm)** | Fedora x86_64; installs desktop, native host and torrent bridge; media dependencies are resolved by dnf |
-| [Portable application](https://github.com/Hactor00/Flux/releases/download/v2.7.0/Flux-2.7.0-windows-x64.zip) | Desktop application, extensions and bundled media tools |
-| [PortableApps layout](https://github.com/Hactor00/Flux/releases/download/v2.7.0/Flux-2.7.0-portableapps.zip) | Portable App/Data/Other layout; not certified by PortableApps.com |
-| [Chromium extension](https://github.com/Hactor00/Flux/releases/download/v2.7.0/Flux-2.7.0-chrome.zip) | Chrome, Edge, Brave and compatible Chromium browsers |
-| [Firefox 140+ extension](https://github.com/Hactor00/Flux/releases/download/v2.7.0/Flux-2.7.0-firefox.zip) | Modern Firefox |
-| [Firefox 120–139 extension](https://github.com/Hactor00/Flux/releases/download/v2.7.0/Flux-2.7.0-firefox-120.zip) | Older supported Firefox versions |
-| [Source archive](https://github.com/Hactor00/Flux/releases/download/v2.7.0/Flux-2.7.0-source.zip) | Source, build scripts, tests and release documentation |
-| [SHA-256 checksums](https://github.com/Hactor00/Flux/releases/download/v2.7.0/SHA256SUMS.txt) | Verify downloaded package identity |
+| **[Windows installer](https://github.com/Hactor00/Flux/releases/download/v3.0.0/Flux_3.0.0_x64-setup.exe)** | Recommended; per-user installation and automatic native-host registration |
+| **[Linux RPM](https://github.com/Hactor00/Flux/releases/download/v3.0.0/Flux-3.0.0-linux-x86_64.rpm)** | Fedora x86_64; installs desktop, native host and torrent bridge; media dependencies are resolved by dnf |
+| [Portable application](https://github.com/Hactor00/Flux/releases/download/v3.0.0/Flux-3.0.0-windows-x64.zip) | Light desktop application; media tools install on first use |
+| [PortableApps layout](https://github.com/Hactor00/Flux/releases/download/v3.0.0/Flux-3.0.0-portableapps.zip) | Portable App/Data/Other layout; not certified by PortableApps.com |
+| [Chromium extension](https://github.com/Hactor00/Flux/releases/download/v3.0.0/Flux-3.0.0-chrome.zip) | Chrome, Edge, Brave and compatible Chromium browsers |
+| [Firefox 140+ extension](https://github.com/Hactor00/Flux/releases/download/v3.0.0/Flux-3.0.0-firefox.zip) | Modern Firefox |
+| [Firefox 120–139 extension](https://github.com/Hactor00/Flux/releases/download/v3.0.0/Flux-3.0.0-firefox-120.zip) | Older supported Firefox versions |
+| [Source archive](https://github.com/Hactor00/Flux/releases/download/v3.0.0/Flux-3.0.0-source.zip) | Source, build scripts, tests and release documentation |
+| [SHA-256 checksums](https://github.com/Hactor00/Flux/releases/download/v3.0.0/SHA256SUMS.txt) | Verify downloaded package identity |
 
 Application update packages carry a signature checked against Flux's embedded verification key. The Windows installer and executables **do not have an Authenticode publisher certificate**; Windows may display a publisher or SmartScreen warning. Firefox ZIPs are unsigned and require Mozilla signing for permanent installation. See [release and signing](docs/release.md) and [browser distribution](docs/browser-stores.md).
 
 Previous [2.3.0](https://github.com/Hactor00/Flux/releases/tag/v2.3.0), [2.2.0](https://github.com/Hactor00/Flux/releases/tag/v2.2.0), [2.0.0](https://github.com/Hactor00/Flux/releases/tag/v2.0.0) and [1.7.0](https://github.com/Hactor00/Flux/releases/tag/v1.7.0) packages remain available.
 
-## What's new in 2.7.0
+## What's new in 3.0.0
 
-- **Downloads start after Pause all:** explicit Start/Resume re-enables scheduling while unrelated paused downloads remain paused.
-- **Restrictive servers:** automatic connection reduction, preserved verified offsets, Retry-After handling and single-stream fallback for rejected range probes.
-- **Stable transfers and estimates:** normal short pauses no longer force reconnects; speed and ETA use a rolling measurement.
-- **Desktop polish:** consistent removal confirmation buttons, optional transparent appearance and foreground reopening after an installed update.
-- Chrome, Firefox, Windows and Linux packages share version 2.7.0. The installed updater keeps the existing verification key and is checked from 2.6.6.
+- **Current media support:** updated yt-dlp and its JavaScript runtime. Prefer complete observed YouTube video/audio streams; resolve X videos from their actual post or captured playback manifest.
+- **Video or audio in the browser:** select quality, audio track and MP4/MKV or MP3/M4A/Opus/MKA output. When a separate audio track is available, audio exports fetch it directly.
+- **Light Windows packages:** the installer is about 6.1 MiB. Media, provider resolver and v2 torrent tools are separate, checksum-verified downloads installed only when needed. Plain file downloads require none of them.
+- **Portable storage and updates:** settings, browser cache and tools stay in `Data/Flux`; `Downloads` sits beside the launcher. PortableApps has a proper icon; version 3.0 adds signed in-place updates.
+- **Everyday controls:** extension enable/disable switch, compact expandable torrent dialog, duplicate names such as `file (2).zip`, About settings and existing Windows drag-out for completed files.
+- All packages use 3.0.0. Installed Windows 2.7.0 upgrades through its signed updater. Older portable editions need one manual replacement to acquire the new updater; preserve `Data` and `Downloads`.
 
 ## Features
 
@@ -76,7 +77,7 @@ Previous [2.3.0](https://github.com/Hactor00/Flux/releases/tag/v2.3.0), [2.2.0](
 | Disk and integrity | Sparse staging on the destination volume, disjoint positional writes, checkpoint/final SHA-256 and exclusive publication without chunk concatenation |
 | Queue and history | Priorities, schedules, shared/per-task limits, pause/resume, SQLite history, creation/start/completion times, up to 500 URLs per batch and wildcard expansion |
 | Naming and folders | Reusable filename prefixes, ten-entry recent-prefix history, safe relative subfolders and final-path preview |
-| Video and audio | HLS, DASH, ordered TS, MP4/MKV video, MP3 audio and lossless MKA extraction |
+| Video and audio | HLS, DASH, ordered TS, MP4/MKV video, MP3/M4A/Opus audio and lossless MKA extraction |
 | Media processing | Selected video/audio muxing, subtitle embedding/SRT export, chapters and two-pass audio normalization |
 | Media discovery | DOM/network observation, video/audio and iframe players, accessible blob/MediaSource resources, titles, resolution, fps, audio tracks and subtitles |
 | Collections | Provider-supported playlists/channel feeds and captured page-link batches |
@@ -88,7 +89,7 @@ Previous [2.3.0](https://github.com/Hactor00/Flux/releases/tag/v2.3.0), [2.2.0](
 | Torrent automation | Up to 16 watched folders, stable-file detection, confirmation/automatic queueing and durable duplicate suppression |
 | Platforms | Windows x64 installer/portable and Linux x86_64 RPM |
 | Daily use | Optional category folders, clipboard monitoring, silent queueing, Windows startup and cancellable completion actions |
-| Languages and updates | 20 languages, 241 desktop keys, searchable selector, Arabic/Urdu RTL and signed updates with user approval |
+| Languages and updates | 20 languages, 287 desktop keys, searchable selector, Arabic/Urdu RTL and signed updates with user approval |
 
 ### HTTP and disk
 
@@ -98,7 +99,7 @@ Disconnects, truncated responses, rate limits and retryable server errors have b
 
 ### Media
 
-The extension observes elements, frames, requests and bounded fetch/XHR manifest snapshots. Bundled yt-dlp resolves metadata asynchronously; FFmpeg/FFprobe inspect and assemble selected streams. Resolution choices are deduplicated, and selected audio belongs to the same provider item.
+The extension observes elements, frames, requests and bounded fetch/XHR manifest snapshots. yt-dlp resolves metadata when captured playback sources are insufficient; FFmpeg/FFprobe inspect and assemble selected streams. Resolution choices are deduplicated, and selected audio belongs to the same provider item.
 
 Finite media without an exact byte total can show size, percentage and ETA estimates marked **≈**, using duration/segment metadata. Live streams or insufficient metadata remain indeterminate. Blob URLs need accessible underlying resources; DRM, CAPTCHA and login challenges are not bypassed.
 
@@ -135,12 +136,12 @@ Screenshots of the actual 2.4.2 interface from an isolated Windows profile.
 
 ### Windows desktop
 
-1. Run `Flux_2.7.0_x64-setup.exe`; installation is per-user.
-2. FFmpeg, FFprobe, yt-dlp, Node and torrent runtimes are bundled. Missing WebView2 is installed using Microsoft's bootstrapper, which needs internet access.
+1. Run `Flux_3.0.0_x64-setup.exe`; installation is per-user.
+2. Media tools and the v2/hybrid torrent runtime download on first use and are verified against pinned SHA-256 hashes. First media use needs GitHub access. Missing WebView2 uses Microsoft's bootstrapper.
 3. Native Messaging is registered for **Chrome, Edge, Brave, Chromium and Firefox**. Host registration does not install a browser extension.
 4. Launch Flux once after installing the extension. Both installed and portable editions register/repair the bridge automatically at startup. **Settings → Browser integration → Repair browser bridge** remains available if permissions or files prevent automatic registration.
 
-Installed data lives under `Flux` in the current user’s local application-data directory; downloads default to `Downloads/Flux`. Upgrades retain history/preferences. New portable packages instead use `Data/Flux` and `Data/Downloads` inside their folder. To migrate a 2.5.0 portable profile, close Flux and copy the old local-app-data `Flux` folder to `Data/Flux` before first launch; keep a backup. Windows-protected browser credentials may need refreshing on another computer.
+Installed data lives under `Flux` in the current user’s local application-data directory; downloads default to `Downloads/Flux`. Upgrades retain history/preferences. New portable packages instead use `Data/Flux` for settings/cache/tools and a root-level `Downloads` folder. Existing `Data/Downloads` moves automatically when the root destination is empty. To migrate a 2.5.0 portable profile, close Flux and copy the old local-app-data `Flux` folder to `Data/Flux` before first launch; keep a backup. Windows-protected browser credentials may need refreshing on another computer.
 
 Upgrade from older packages by running the current installer manually. Existing Windows installations can use the signed update prompt.
 
@@ -149,11 +150,11 @@ Upgrade from older packages by running the current installer manually. Existing 
 Install or upgrade on Fedora x86_64:
 
 ```bash
-sudo dnf install ./Flux-2.7.0-linux-x86_64.rpm
+sudo dnf install ./Flux-3.0.0-linux-x86_64.rpm
 flux-desktop
 ```
 
-The package includes the CLI, native host, pinned yt-dlp and the native torrent bridge. `dnf` resolves WebKitGTK 4.1, GTK, AppIndicator, OpenSSL 3, FFmpeg, Python 3.10+ and Node 20+. Launch Flux once as your normal user to register the browser bridge. Install an extension using the [store links or ZIP packages above](#browser-extensions). Sandboxed Flatpak/Snap browsers may need host integration outside the package's scope.
+The package includes the CLI, native host, pinned yt-dlp and the native torrent bridge. `dnf` resolves WebKitGTK 4.1, GTK, AppIndicator, OpenSSL 3, FFmpeg, Python 3.10+ and Node 22+. Launch Flux once as your normal user to register the browser bridge. Install an extension using the [store links or ZIP packages above](#browser-extensions). Sandboxed Flatpak/Snap browsers may need host integration outside the package's scope.
 
 Linux preferences/history use `~/.local/share/Flux` by default, following XDG data settings. Watch folders run while Flux is open, including in the tray. RPM updates are installed with `dnf`; in-app update controls open the current GitHub release. Native file drag-out is Windows-only. Systemd power actions require an authorized desktop session; they are disabled by default.
 
@@ -199,13 +200,13 @@ New desktop profiles use the OS locale; extensions use the browser UI locale. Un
 
 ## Privacy and security
 
-No remote Flux account is required. The extension sends no usage statistics. Desktop 2.7.0 offers optional first-party usage measurement only after acceptance; [the notice and server documentation](docs/usage-statistics.md) explain its fields, retention and withdrawal. The extension sends selected URLs, titles, bounded manifests and required origin-scoped session headers to the **local** application. Firefox native transfer requires consent. Credentials are encrypted before durable storage; public task responses omit them. Consent can be withdrawn in settings.
+No remote Flux account is required. The extension sends no usage statistics. Desktop 3.0.0 offers optional first-party usage measurement only after acceptance; [the notice and server documentation](docs/usage-statistics.md) explain its fields, retention and withdrawal. The extension sends selected URLs, titles, bounded manifests and required origin-scoped session headers to the **local** application. Firefox native transfer requires consent. Credentials are encrypted before durable storage; public task responses omit them. Consent can be withdrawn in settings.
 
 Downloads contact their source; torrents contact peers/trackers/DHT. Enabled Debrid accounts contact their APIs; update checks contact GitHub. Native Messaging uses caller checks, bounded frames and an authenticated user-scoped loopback broker. See [Security](SECURITY.md), [IPC](docs/protocol.md) and [privacy disclosure](docs/browser-stores.md#privacy-disclosure-for-store-listings).
 
 ## Validation
 
-The [2.4 validation report](docs/validation-2.4.md) records the release's exact automated test counts and package identities. Checks include Rust, extension and frontend suites, strict TypeScript, production builds, Rust formatting and Clippy. Watch-folder and filename-prefix tests cover incomplete or invalid input, path safety, approval/automatic modes, duplicate suppression, removal and persistence.
+The [3.0 validation scope](docs/validation-3.0.0.md) records the release's exact automated test counts and package identities. Checks include Rust, extension and frontend suites, strict TypeScript, production builds, Rust formatting and Clippy. Watch-folder and filename-prefix tests cover incomplete or invalid input, path safety, approval/automatic modes, duplicate suppression, removal and persistence.
 
 Linux is built in GitHub Actions and checked separately from the Windows package. The RPM validation installs the package in a Fedora environment and exercises dependency loading, HTTP payload hashes, desktop startup, browser manifests, Native Messaging, watched-torrent import, duplicate prevention and SQLite integrity. See [2.4 validation and its limits](docs/validation-2.4.md) for the verified result and workflow links.
 
@@ -238,7 +239,7 @@ For required media tests, configure FFmpeg/FFprobe and the pinned fixture encode
 
 | Document | Contents |
 | --- | --- |
-| [2.4 release notes](docs/releases/v2.7.0.md) | English/Turkish release overview |
+| [3.0 release notes](docs/releases/v3.0.0.md) | English/Turkish release overview |
 | [2.4 build and platform guide](docs/release-2.4.md) | Release packaging and platform differences |
 | [Architecture](docs/architecture.md) · [IPC](docs/protocol.md) | Engine ownership, persistence and browser protocol |
 | [Validation](docs/validation.md) | Current and historical evidence |
@@ -256,6 +257,6 @@ Flux's owned code is [MIT](LICENSE). FFmpeg/LAME use LGPL, libxml2 uses MIT, yt-
 
 The acknowledgment for approved SignPath-signed releases is: **“This project uses SignPath Foundation for code signing.”**
 
-Flux is preparing free code signing through [SignPath.io](https://signpath.io), with a certificate provided by [SignPath Foundation](https://signpath.org). Foundation approval and production signing configuration are pending; current 2.7.0 Windows packages do not carry an Authenticode publisher certificate. The existing updater signature is separate.
+Flux is preparing free code signing through [SignPath.io](https://signpath.io), with a certificate provided by [SignPath Foundation](https://signpath.org). Foundation approval and production signing configuration are pending; current 3.0.0 Windows packages do not carry an Authenticode publisher certificate. The existing updater signature is separate.
 
 See the [code signing policy](docs/code-signing-policy.md) for signing scope, maintainer/approver roles and release verification. **Privacy Policy URL:** [Flux privacy disclosure](https://github.com/Hactor00/Flux/blob/main/docs/browser-stores.md#privacy-disclosure-for-store-listings).

@@ -24,10 +24,6 @@ if (-not $MediaRuntime) {
     $mediaWork = Get-Content "$workspace/.tools/media-build-path.txt"
     $MediaRuntime = Join-Path $mediaWork 'runtime/bin'
 }
-if (-not $SkipCompile) {
-    cargo build --locked --release -p flux-cli -p flux-native-host
-    if ($LASTEXITCODE -ne 0) { throw 'CLI/native host compilation failed.' }
-}
 if ($RuntimePackage) {
     Copy-Item -LiteralPath (Join-Path $RuntimePackage 'libunwind.dll') -Destination "$workspace/target/release/libunwind.dll" -Force
 } else {
@@ -36,7 +32,7 @@ if ($RuntimePackage) {
 $stage = Join-Path $workspace '.tools/package'
 New-Item -ItemType Directory -Force -Path $stage | Out-Null
 foreach ($name in @('flux-cli.exe','flux-native-host.exe','libunwind.dll')) {
-    Copy-Item -LiteralPath "$workspace/target/release/$name" -Destination $stage -Force
+    if (Test-Path -LiteralPath "$workspace/target/release/$name") { Copy-Item -LiteralPath "$workspace/target/release/$name" -Destination $stage -Force }
 }
 foreach ($name in @('FluxTorrentBridge.dll','libtorrent-rasterbar.dll','libssl-3-x64.dll','libcrypto-3-x64.dll','libstdc++-6.dll','libgcc_s_seh-1.dll','libwinpthread-1.dll')) {
     Copy-Item -LiteralPath "$workspace/target/release/$name" -Destination $stage -Force
@@ -86,7 +82,7 @@ if ($LASTEXITCODE -ne 0) { throw 'License collection failed.' }
 $extractorLicense = Join-Path $stage 'licenses/Media-Extractor'
 New-Item -ItemType Directory -Force $extractorLicense | Out-Null
 Copy-Item -LiteralPath "$workspace/.tools/extractor/Node-LICENSE.txt","$workspace/.tools/extractor/yt-dlp-LICENSE.txt","$workspace/.tools/extractor/yt-dlp-THIRD-PARTY-LICENSES.txt","$workspace/.tools/extractor/manifest.json" -Destination $extractorLicense -Force
-Copy-Item -LiteralPath "$workspace/.tools/extractor/yt-dlp-2026.08.19.tar.gz" -Destination $sourceDirectory -Force
+Copy-Item -LiteralPath "$workspace/.tools/extractor/yt-dlp-2026.11.23.tar.gz" -Destination $sourceDirectory -Force
 $webviewLicense = Join-Path $stage 'licenses/Microsoft-WebView2-SDK'
 $sdkCache = Join-Path $workspace '.tools/webview2-sdk'
 New-Item -ItemType Directory -Force -Path $sdkCache | Out-Null
@@ -101,3 +97,9 @@ foreach ($name in @('LICENSE.txt','NOTICE.txt')) {
     Copy-Item -LiteralPath "$workspace/.tools/webview2-sdk/extracted/$name" -Destination $webviewLicense -Force
 }
 Write-Output "Release resources prepared: $stage"
+& "$PSScriptRoot/package-runtime.ps1"
+if (-not $SkipCompile) {
+    cargo build --locked --release -p flux-cli -p flux-native-host
+    if ($LASTEXITCODE -ne 0) { throw 'CLI/native host compilation failed.' }
+    foreach ($name in @('flux-cli.exe','flux-native-host.exe')) { Copy-Item -LiteralPath "$workspace/target/release/$name" -Destination $stage -Force }
+}

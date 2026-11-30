@@ -1,3 +1,4 @@
+import { cliPath } from "./test-cli.mjs";
 import { preserveNativeRegistration } from "./native-test-state.mjs";
 import assert from "node:assert/strict";
 import { spawn, execFileSync } from "node:child_process";
@@ -168,7 +169,7 @@ try {
       }),
     );
     const setup = spawn(
-      join(binary, "flux-cli.exe"),
+      cliPath(binary),
       ["--data", data, "--output", output, "settings", "--input", settingsFile],
       { env: environment, windowsHide: true, stdio: "ignore" },
     );
@@ -177,7 +178,7 @@ try {
     await bridge.request("list_page", { offset: 0, limit: 1 });
   } else {
     cli = spawn(
-      join(binary, "flux-cli.exe"),
+      cliPath(binary),
       ["--data", data, "--output", output, "serve", "--shutdown-file", stop],
       {
         env: environment,

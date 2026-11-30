@@ -12,8 +12,8 @@ if (-not $env:TAURI_SIGNING_PRIVATE_KEY) {
 & "$PSScriptRoot/generate-installer-art.ps1"
 $configuration = @('--config', 'src-tauri/tauri.release.conf.json')
 if ($SigningThumbprint) {
-    & "$PSScriptRoot/sign-windows.ps1" -Files @("$workspace/target/release/flux-cli.exe", "$workspace/target/release/flux-native-host.exe", "$workspace/target/release/FluxTorrentBridge.dll") -Thumbprint $SigningThumbprint
-    foreach ($name in 'flux-cli.exe','flux-native-host.exe','FluxTorrentBridge.dll') { Copy-Item -LiteralPath "$workspace/target/release/$name" -Destination "$workspace/.tools/package/$name" -Force }
+    & "$PSScriptRoot/sign-windows.ps1" -Files @("$workspace/target/release/flux-cli.exe", "$workspace/target/release/flux-native-host.exe") -Thumbprint $SigningThumbprint
+    foreach ($name in 'flux-cli.exe','flux-native-host.exe') { Copy-Item -LiteralPath "$workspace/target/release/$name" -Destination "$workspace/.tools/package/$name" -Force }
     $signingConfig = Join-Path $workspace '.tools/tauri-certificate.json'
     @{bundle=@{windows=@{signCommand=@{cmd='powershell.exe';args=@('-NoProfile','-NonInteractive','-File',"$PSScriptRoot/sign-windows.ps1",'-Thumbprint',$SigningThumbprint,'-Files','%1')}}}} | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $signingConfig -Encoding utf8
     $configuration += @('--config', $signingConfig)

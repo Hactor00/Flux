@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Hactor00/Flux/releases/tag/v2.7.0"><img alt="Flux 2.7.0" src="https://img.shields.io/badge/release-2.7.0-bda8ff"></a>
+  <a href="https://github.com/Hactor00/Flux/releases/tag/v3.0.0"><img alt="Flux 3.0.0" src="https://img.shields.io/badge/release-3.0.0-bda8ff"></a>
   <a href="https://github.com/Hactor00/Flux/actions/workflows/ci.yml"><img alt="Doğrulama" src="https://github.com/Hactor00/Flux/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <img alt="Windows and Linux" src="https://img.shields.io/badge/platform-Windows_%7C_Linux-0078D4">
   <a href="LICENSE"><img alt="MIT lisansı" src="https://img.shields.io/badge/license-MIT-84d6ba"></a>
@@ -27,7 +27,7 @@ Flux; çok bağlantılı HTTP indirmelerini, erişilebilir video/ses yakalamayı
 
 ## İndir
 
-**Güncel sürüm: [Flux 2.7.0](https://github.com/Hactor00/Flux/releases/tag/v2.7.0), Windows x64 ve Linux x86_64 (RPM).**
+**Güncel sürüm: [Flux 3.0.0](https://github.com/Hactor00/Flux/releases/tag/v3.0.0), Windows x64 ve Linux x86_64 (RPM).**
 
 [Kod imzalama politikası (Code signing policy)](docs/code-signing-policy.md) · [Gizlilik politikası](docs/browser-stores.md#privacy-disclosure-for-store-listings)
 
@@ -38,7 +38,7 @@ Flux; çok bağlantılı HTTP indirmelerini, erişilebilir video/ses yakalamayı
 | Chrome, Edge ve Brave | **[Chrome Web Mağazası'ndan yükle](https://chromewebstore.google.com/detail/flux-download-manager/okimieponfbegjhmfdnnefnddofooipk)** |
 | Firefox | **[Mozilla Eklentileri](https://addons.mozilla.org/firefox/addon/flux-download-manager/)** — inceleme bekliyor |
 
-**25 Ekim 2026'da kontrol edilen mağaza durumu:** Chrome'da 2.5.0 yayında; 2.7.0 güncellemesi inceleme bekliyor. Firefox 2.7.0 da Mozilla incelemesinde olduğundan mağaza sayfası onaydan önce açılmayabilir. İki mağaza eklentisi de Windows ve Linux'ta Flux 2.7.0 masaüstü uygulamasıyla çalışır. Eklentinin çalışması için masaüstü uygulamasını da kurup açın.
+**25 Ekim 2026'da kontrol edilen mağaza durumu:** Chrome'da 2.5.0 yayında; 3.0.0 güncellemesi inceleme bekliyor. Firefox 3.0.0 da Mozilla incelemesinde olduğundan mağaza sayfası onaydan önce açılmayabilir. İki mağaza eklentisi de Windows ve Linux'ta Flux 3.0.0 masaüstü uygulamasıyla çalışır. Eklentinin çalışması için masaüstü uygulamasını da kurup açın.
 
 Mağazadan kurulan eklentilerin onaylanan güncellemelerini tarayıcı yükler. Elle kurmak ve güncellemek isteyenler için aşağıdaki ZIP paketleri de kullanılabilir.
 
@@ -46,27 +46,28 @@ Mağazadan kurulan eklentilerin onaylanan güncellemelerini tarayıcı yükler. 
 
 | Paket | Kullanımı |
 | --- | --- |
-| **[Windows kurulumu](https://github.com/Hactor00/Flux/releases/download/v2.7.0/Flux_2.7.0_x64-setup.exe)** | Önerilen; kullanıcı hesabına kurulum ve otomatik yerel köprü kaydı |
-| **[Linux RPM](https://github.com/Hactor00/Flux/releases/download/v2.7.0/Flux-2.7.0-linux-x86_64.rpm)** | Fedora x86_64; masaüstü, yerel köprü ve torrent bileşeni; medya bağımlılıklarını dnf kurar |
-| [Taşınabilir uygulama](https://github.com/Hactor00/Flux/releases/download/v2.7.0/Flux-2.7.0-windows-x64.zip) | Masaüstü uygulaması, eklentiler ve medya araçları |
-| [PortableApps düzeni](https://github.com/Hactor00/Flux/releases/download/v2.7.0/Flux-2.7.0-portableapps.zip) | App/Data/Other düzeninde taşınabilir paket; PortableApps.com tarafından onaylanmış değildir |
-| [Chromium eklentisi](https://github.com/Hactor00/Flux/releases/download/v2.7.0/Flux-2.7.0-chrome.zip) | Chrome, Edge, Brave ve uyumlu Chromium tarayıcıları |
-| [Firefox 140+ eklentisi](https://github.com/Hactor00/Flux/releases/download/v2.7.0/Flux-2.7.0-firefox.zip) | Güncel Firefox |
-| [Firefox 120–139 eklentisi](https://github.com/Hactor00/Flux/releases/download/v2.7.0/Flux-2.7.0-firefox-120.zip) | Desteklenen eski Firefox sürümleri |
-| [Kaynak kod arşivi](https://github.com/Hactor00/Flux/releases/download/v2.7.0/Flux-2.7.0-source.zip) | Kaynaklar, derleme betikleri, testler ve yayın belgeleri |
-| [SHA-256 özetleri](https://github.com/Hactor00/Flux/releases/download/v2.7.0/SHA256SUMS.txt) | İndirilen paketlerin dosya kimliğini doğrulama |
+| **[Windows kurulumu](https://github.com/Hactor00/Flux/releases/download/v3.0.0/Flux_3.0.0_x64-setup.exe)** | Önerilen; kullanıcı hesabına kurulum ve otomatik yerel köprü kaydı |
+| **[Linux RPM](https://github.com/Hactor00/Flux/releases/download/v3.0.0/Flux-3.0.0-linux-x86_64.rpm)** | Fedora x86_64; masaüstü, yerel köprü ve torrent bileşeni; medya bağımlılıklarını dnf kurar |
+| [Taşınabilir uygulama](https://github.com/Hactor00/Flux/releases/download/v3.0.0/Flux-3.0.0-windows-x64.zip) | Masaüstü uygulaması, eklentiler ve medya araçları |
+| [PortableApps düzeni](https://github.com/Hactor00/Flux/releases/download/v3.0.0/Flux-3.0.0-portableapps.zip) | App/Data/Other düzeninde taşınabilir paket; PortableApps.com tarafından onaylanmış değildir |
+| [Chromium eklentisi](https://github.com/Hactor00/Flux/releases/download/v3.0.0/Flux-3.0.0-chrome.zip) | Chrome, Edge, Brave ve uyumlu Chromium tarayıcıları |
+| [Firefox 140+ eklentisi](https://github.com/Hactor00/Flux/releases/download/v3.0.0/Flux-3.0.0-firefox.zip) | Güncel Firefox |
+| [Firefox 120–139 eklentisi](https://github.com/Hactor00/Flux/releases/download/v3.0.0/Flux-3.0.0-firefox-120.zip) | Desteklenen eski Firefox sürümleri |
+| [Kaynak kod arşivi](https://github.com/Hactor00/Flux/releases/download/v3.0.0/Flux-3.0.0-source.zip) | Kaynaklar, derleme betikleri, testler ve yayın belgeleri |
+| [SHA-256 özetleri](https://github.com/Hactor00/Flux/releases/download/v3.0.0/SHA256SUMS.txt) | İndirilen paketlerin dosya kimliğini doğrulama |
 
 Güncelleme paketleri, Flux içindeki doğrulama anahtarıyla kontrol edilen imzayı taşır. Windows kurulum dosyası ve çalıştırılabilir dosyalarda **Authenticode yayıncı sertifikası yoktur**; Windows yayıncı veya SmartScreen uyarısı gösterebilir. Firefox ZIP'leri imzasızdır, kalıcı kurulum Mozilla imzası gerektirir. Ayrıntılar: [yayın ve imzalama](docs/release.md), [tarayıcı dağıtımı](docs/browser-stores.md).
 
 Önceki [2.3.0](https://github.com/Hactor00/Flux/releases/tag/v2.3.0), [2.0.0](https://github.com/Hactor00/Flux/releases/tag/v2.0.0) ve [1.7.0](https://github.com/Hactor00/Flux/releases/tag/v1.7.0) paketleri erişilebilir durumdadır.
 
-## 2.7.0 ile gelenler
+## 3.0.0 ile gelenler
 
-- **Duraklatmadan sonra indirmeyi başlatma:** Başlat/Sürdür kuyruğu yeniden çalıştırır; ilgisiz duraklatılmış görevler duraklatılmış kalır.
-- **Kısıtlı sunucular:** bağlantı sayısı hatalarda otomatik azalır; doğrulanmış ofsetler korunur, sunucunun bekleme süresine uyulur ve reddedilen Range sorguları tek akışa dönebilir.
-- **Daha kararlı aktarım ve göstergeler:** kısa duraksamalar bağlantıyı gereksiz yere yeniden başlatmaz; hız ve kalan süre birkaç saniyelik ortalamayla hesaplanır.
-- **Masaüstü düzenlemeleri:** düzgün görev kaldırma düğmeleri, isteğe bağlı şeffaf görünüm ve güncelleme sonrasında ana pencerenin öne gelmesi.
-- Chrome, Firefox, Windows ve Linux paketleri 2.7.0 sürümündedir. Program içi güncellemenin doğrulama anahtarı korunur; kurulu 2.6.6 sürümünden yükseltme sınanır.
+- **Güncel medya:** yt-dlp ve JavaScript çalışma ortamı yenilendi. Yakalanan tam YouTube video/ses akışları önceliklidir; X videosu gerçek gönderi veya oynatma manifestinden çözülür.
+- **Tarayıcıda video/ses:** kalite, ses izi ve MP4/MKV ya da MP3/M4A/Opus/MKA seçilebilir. Ayrı ses izi varsa video dosyasının tamamı indirilmez.
+- **Hafif Windows paketleri:** kurulum dosyası yaklaşık 6,1 MiB. Medya, çözücü ve v2 torrent araçları gerektiğinde indirilir, SHA-256 ile doğrulanır. Normal dosya indirmeleri bunları gerektirmez.
+- **Portable düzeni:** ayarlar, önbellek ve araçlar `Data/Flux` içindedir. `Downloads` başlatıcının yanındadır. PortableApps simgesi ve imzalı yerinde güncelleme eklendi.
+- **Günlük kullanım:** eklentide aç/kapat, kompakt torrent penceresi, `dosya (2).zip` adlandırması, Hakkında ve Windows'ta tamamlanan dosyaları dışarı sürükleme.
+- Tüm paketler 3.0.0 sürümündedir. Kurulu Windows 2.7.0 program içinden güncellenebilir. Eski portable sürümlerde yeni güncelleyici için bir kez elle değişim gerekir; `Data` ve `Downloads` korunmalıdır.
 
 ## 2.4 serisinin öne çıkanları
 
@@ -76,7 +77,7 @@ Güncelleme paketleri, Flux içindeki doğrulama anahtarıyla kontrol edilen imz
 - **Güvenli yol kontrolü:** Mutlak yollar ve indirme klasörünün dışına çıkan yollar kuyruğa alınmadan reddedilir.
 - **Mevcut özellikler korunur:** Paralel HTTP ve sürdürme, medya algılama/işleme, yerel torrent ve izleme klasörleri, Linux RPM, tarayıcı aktarımı, geçmiş ve yirmi dil.
 
-[2.7.0 yayın notları](docs/releases/v2.7.0.md), [derleme ve platform kılavuzu](docs/release-2.4.md) ve [doğrulama](docs/validation-2.7.0.md) ayrıntıları içerir.
+[3.0.0 yayın notları](docs/releases/v3.0.0.md), [derleme ve platform kılavuzu](docs/release-2.4.md) ve [doğrulama](docs/validation-3.0.0.md) ayrıntıları içerir.
 
 ## Özellikler
 
@@ -86,7 +87,7 @@ Güncelleme paketleri, Flux içindeki doğrulama anahtarıyla kontrol edilen imz
 | Disk ve bütünlük | Hedef diskte seyrek geçici dosya, ayrı ofsetlere yazma, checkpoint/son SHA-256 ve parça birleştirmeden güvenli yayımlama |
 | Kuyruk ve geçmiş | Öncelik, zamanlama, toplam/görev hız sınırı, duraklatma/sürdürme, SQLite geçmişi, eklenme/başlangıç/tamamlanma zamanı, 500 URL'lik gruplar ve joker genişletme |
 | Adlandırma ve klasörler | Yeniden kullanılabilir dosya adı önekleri, son on öneğin geçmişi, güvenli göreli alt klasörler ve son yol önizlemesi |
-| Video ve ses | HLS, DASH, sıralı TS, MP4/MKV video, MP3 ses ve kayıpsız MKA çıkarma |
+| Video ve ses | HLS, DASH, sıralı TS, MP4/MKV video, MP3/M4A/Opus ses ve kayıpsız MKA çıkarma |
 | Medya işleme | Seçilen video/ses birleştirme, altyazı gömme/SRT çıkarma, bölümler ve iki geçişli ses normalizasyonu |
 | Medya keşfi | DOM/ağ gözlemi, video/ses ve iframe oynatıcıları, erişilebilir blob/MediaSource, başlık, çözünürlük, fps, ses akışları ve altyazılar |
 | Koleksiyonlar | Sağlayıcının desteklediği oynatma listeleri/kanal akışları ve sayfa bağlantı grupları |
@@ -96,7 +97,7 @@ Güncelleme paketleri, Flux içindeki doğrulama anahtarıyla kontrol edilen imz
 | Debrid hesapları | Şifreli Real-Debrid, AllDebrid/Premiumize API anahtarları, desteklenen sunucuları çözme ve CDN kaynağını yenileme |
 | Masaüstü | Ayrı onay, ilerleme, Ayarlar/geri sayım; sanallaştırılmış tablo, arama, sıralama, çoklu seçim ve Windows'a dosya sürükleme |
 | Günlük kullanım | İsteğe bağlı kategori klasörü, pano izleme, sessiz kuyruk, Windows başlangıcı ve iptal edilebilir tamamlanma eylemleri |
-| Dil ve güncelleme | 20 dil, 241 masaüstü anahtarı, aranabilir seçici, Arapça/Urduca RTL ve kullanıcı onaylı imzalı güncelleme |
+| Dil ve güncelleme | 20 dil, 287 masaüstü anahtarı, aranabilir seçici, Arapça/Urduca RTL ve kullanıcı onaylı imzalı güncelleme |
 
 ### HTTP ve disk
 
@@ -143,12 +144,12 @@ Görseller, izole Windows profilinde çalışan gerçek 2.4.2 arayüzünden alı
 
 ### Windows masaüstü
 
-1. `Flux_2.7.0_x64-setup.exe` dosyasını çalıştır; kurulum kullanıcı hesabına yapılır.
-2. FFmpeg, FFprobe, yt-dlp, Node ve torrent çalışma zamanları pakettedir. WebView2 yoksa Microsoft kurulum aracı internet ister.
+1. `Flux_3.0.0_x64-setup.exe` dosyasını çalıştır; kurulum kullanıcı hesabına yapılır.
+2. Medya, çözücü ve v2 torrent araçları ilk ihtiyaçta indirilir ve SHA-256 ile doğrulanır. WebView2 yoksa Microsoft kurulum aracı internet ister.
 3. **Chrome, Edge, Brave, Chromium ve Firefox** için Native Messaging kaydedilir. Köprü kaydı tarayıcı eklentisini kurmaz.
 4. Eklentiyi kurduktan sonra Flux'u bir kez aç. Kurulu ve taşınabilir sürüm, köprüyü açılışta otomatik kaydeder/onarır. İzinler veya eksik dosyalar kaydı engellerse **Ayarlar → Tarayıcı bütünleşmesi → Tarayıcı köprüsünü onar** kullanılabilir.
 
-Kurulu sürümün verileri kullanıcının yerel uygulama verilerindeki `Flux` klasöründe, varsayılan indirmeler `Downloads/Flux` içindedir. Güncelleme geçmişi/tercihleri korur. Yeni portable paketlerde ise veriler `Data/Flux`, indirmeler `Data/Downloads` altında tutulur. 2.5.0 portable geçmişini taşımak için Flux kapalıyken eski yerel uygulama verilerindeki `Flux` klasörünü ilk açılıştan önce `Data/Flux` içine kopyalayın ve yedeğini saklayın. Windows ile korunan tarayıcı oturumlarını başka bilgisayarda yeniden bağlamak gerekebilir.
+Kurulu sürümün verileri kullanıcının yerel uygulama verilerindeki `Flux` klasöründe, varsayılan indirmeler `Downloads/Flux` içindedir. Güncelleme geçmişi/tercihleri korur. Yeni portable paketlerde ise veriler `Data/Flux`, indirmeler `Downloads` altında tutulur. 2.5.0 portable geçmişini taşımak için Flux kapalıyken eski yerel uygulama verilerindeki `Flux` klasörünü ilk açılıştan önce `Data/Flux` içine kopyalayın ve yedeğini saklayın. Windows ile korunan tarayıcı oturumlarını başka bilgisayarda yeniden bağlamak gerekebilir.
 
 Yayımlanan 1.7/2.0 paketlerinden geçişte güncel kurulumu elle çalıştır. Windows'taki mevcut kurulumlar imzalı güncelleme bildirimini kullanabilir.
 
@@ -157,11 +158,11 @@ Yayımlanan 1.7/2.0 paketlerinden geçişte güncel kurulumu elle çalıştır. 
 Fedora x86_64 üzerinde kurulum veya yükseltme:
 
 ```bash
-sudo dnf install ./Flux-2.7.0-linux-x86_64.rpm
+sudo dnf install ./Flux-3.0.0-linux-x86_64.rpm
 flux-desktop
 ```
 
-Paket; CLI, yerel köprü, sabitlenmiş yt-dlp ve torrent bileşenini içerir. WebKitGTK 4.1, GTK, AppIndicator, OpenSSL 3, FFmpeg, Python 3.10+ ve Node 20+ bağımlılıklarını `dnf` çözer. Tarayıcı köprüsünün kaydolması için Flux'u normal kullanıcı hesabınızla bir kez açın. Eklentiyi [yukarıdaki mağaza bağlantıları veya ZIP paketleriyle](#tarayıcı-eklentileri) kurabilirsiniz. Flatpak/Snap tarayıcıları, paket kapsamı dışında ek ana sistem bağlantısı gerektirebilir.
+Paket; CLI, yerel köprü, sabitlenmiş yt-dlp ve torrent bileşenini içerir. WebKitGTK 4.1, GTK, AppIndicator, OpenSSL 3, FFmpeg, Python 3.10+ ve Node 22+ bağımlılıklarını `dnf` çözer. Tarayıcı köprüsünün kaydolması için Flux'u normal kullanıcı hesabınızla bir kez açın. Eklentiyi [yukarıdaki mağaza bağlantıları veya ZIP paketleriyle](#tarayıcı-eklentileri) kurabilirsiniz. Flatpak/Snap tarayıcıları, paket kapsamı dışında ek ana sistem bağlantısı gerektirebilir.
 
 Geçmiş ve ayarlar varsayılan olarak `~/.local/share/Flux` altında, XDG veri ayarlarına uygun tutulur. Klasör izleme Flux açıkken, sistem tepsisindeyken de çalışır. Güncellemeler `dnf` ile kurulur; programdaki güncelleme düğmesi güncel GitHub sürümünü açar. Dışarı dosya sürükleme Windows'a özeldir. Systemd güç işlemleri masaüstü oturumu iznine bağlıdır ve varsayılan olarak kapalıdır.
 
@@ -213,7 +214,7 @@ Analiz sunucusu veya uzak Flux hesabı yoktur. Eklenti seçilen URL, başlık, s
 
 ## Doğrulama
 
-Sürümün kesin test sayılarını ve paket kimliklerini [2.4 doğrulama raporu](docs/validation-2.4.md) kaydeder. Kontroller; Rust, eklenti ve arayüz testlerini, katı TypeScript'i, üretim derlemesini, Rust biçimlendirmesini ve Clippy'yi kapsar. Torrent klasörü ve dosya adı öneki testleri yarım/bozuk girdileri, yol güvenliğini, onay/otomatik modları, tekrar önlemeyi ve kalıcılığı denetler.
+Sürümün kesin test sayılarını ve paket kimliklerini [3.0 doğrulama kapsamı](docs/validation-3.0.0.md) kaydeder. Kontroller; Rust, eklenti ve arayüz testlerini, katı TypeScript'i, üretim derlemesini, Rust biçimlendirmesini ve Clippy'yi kapsar. Torrent klasörü ve dosya adı öneki testleri yarım/bozuk girdileri, yol güvenliğini, onay/otomatik modları, tekrar önlemeyi ve kalıcılığı denetler.
 
 Linux paketi GitHub Actions üzerinde ayrıca derlenir. RPM doğrulaması paketi Fedora ortamına kurar; kütüphane yükleme, HTTP dosya özeti, masaüstü açılışı, tarayıcı kayıtları, Native Messaging, izlenen torrent, tekrar önleme ve SQLite bütünlüğünü denetler. Doğrulanmış sonuçlar ve iş akışı bağlantıları [2.4 doğrulama kaydında](docs/validation-2.4.md) bulunur.
 
@@ -246,7 +247,7 @@ Zorunlu medya testleri için FFmpeg/FFprobe ve sabit örnek üreticisini [katkı
 
 | Belge | İçerik |
 | --- | --- |
-| [2.4 yayın notları](docs/releases/v2.7.0.md) | İngilizce/Türkçe sürüm özeti |
+| [2.4 yayın notları](docs/releases/v3.0.0.md) | İngilizce/Türkçe sürüm özeti |
 | [2.4 derleme ve platform kılavuzu](docs/release-2.4.md) | Klasör izleme, RPM paketleme ve platform farkları |
 | [Mimari](docs/architecture.md) · [IPC](docs/protocol.md) | Motor sahipliği, kalıcılık ve tarayıcı protokolü |
 | [Doğrulama](docs/validation.md) | Güncel ve tarihsel kanıtlar |
@@ -264,6 +265,6 @@ Flux'un kendi kodu [MIT](LICENSE) lisanslıdır. FFmpeg/LAME LGPL, libxml2 MIT, 
 
 SignPath onaylı, imzalı yayınlarda kullanılacak bildirim: **“This project uses SignPath Foundation for code signing.”**
 
-Flux, [SignPath.io](https://signpath.io) üzerinden ücretsiz kod imzalamaya ve [SignPath Foundation](https://signpath.org) tarafından sağlanan sertifikaya hazırlanıyor. Foundation onayı ve üretim imzalama yapılandırması bekleniyor; mevcut 2.7.0 Windows paketlerinde Authenticode yayıncı sertifikası bulunmuyor. Uygulama içi güncelleme imzası ayrı bir doğrulamadır.
+Flux, [SignPath.io](https://signpath.io) üzerinden ücretsiz kod imzalamaya ve [SignPath Foundation](https://signpath.org) tarafından sağlanan sertifikaya hazırlanıyor. Foundation onayı ve üretim imzalama yapılandırması bekleniyor; mevcut 3.0.0 Windows paketlerinde Authenticode yayıncı sertifikası bulunmuyor. Uygulama içi güncelleme imzası ayrı bir doğrulamadır.
 
 İmzalama kapsamı, geliştirici/onaylayan rolleri ve yayın doğrulaması [kod imzalama politikasında](docs/code-signing-policy.md) açıklanır. **Privacy Policy URL:** [Flux gizlilik açıklaması](https://github.com/Hactor00/Flux/blob/main/docs/browser-stores.md#privacy-disclosure-for-store-listings).

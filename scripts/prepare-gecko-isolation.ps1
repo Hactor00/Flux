@@ -1,6 +1,6 @@
 param([Parameter(Mandatory=$true)][string]$Version)
 $ErrorActionPreference = 'Stop'
-if ($Version -notin @('120.0','157.0.1')) { throw 'Unsupported isolated Gecko version.' }
+if ($Version -notin @('120.0','160.0')) { throw 'Unsupported isolated Gecko version.' }
 $workspace = [IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
 $directory = [IO.Path]::GetFullPath((Join-Path $workspace ".tools/firefox/$Version/core"))
 if (-not $directory.StartsWith($workspace + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) { throw 'Gecko test runtime escaped the workspace.' }

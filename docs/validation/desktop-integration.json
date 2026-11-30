@@ -7,6 +7,8 @@
   "active_shutdown_resume": true,
   "authenticated_requests": 20,
   "sha256": "bb30230b4a79b25f8db24b49b7e3b385d8e9b623a74f7be79fcc6e2a9d44fb3e",
-  "time": "2026-10-15T13:29:39.557Z",
-  "local_paths_and_credentials_removed": true
+  "time": "2026-11-30T17:34:58.114Z",
+  "version": "3.0.0",
+  "local_paths_and_credentials_removed": true,
+  "passive_checks_do_not_start_desktop": true
 }

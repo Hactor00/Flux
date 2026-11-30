@@ -1,5 +1,5 @@
 {
-  "version": "2.3.0",
+  "version": "3.0.0",
   "firefox": "120.0",
   "passed": true,
   "installed_extension": true,
@@ -27,5 +27,6 @@
   "close_button": true,
   "popover_api": false,
   "registry_restoration_verified": true,
+  "extension_id": "flux@flux-download.local",
   "local_paths_and_credentials_removed": true
 }

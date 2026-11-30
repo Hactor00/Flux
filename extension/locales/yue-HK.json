@@ -131,7 +131,7 @@
   "collectionHint": "將播放清單或者頻道最多500個項目傳送到Flux下載佇列。",
   "showMediaButtons": "顯示影片下載掣",
   "updateAvailable": "Flux 有新版本：",
-  "extensionUpdateHelp": "請從 GitHub 下載新版 ZIP，取代舊擴充功能並重新連接。ZIP 安裝不會自動更新。",
+  "extensionUpdateHelp": "商店擴充功能獲批後會自動更新。GitHub ZIP 安裝需要下載新 ZIP，替換解壓後嘅擴充功能再連接。",
   "desktopUpdateHelp": "請經設定 → 更新來更新 Flux，或從 GitHub 下載。",
   "desktopRequired": "連接唔到 Flux 桌面應用程式。如果已安裝，請開啟 Flux，喺設定 → 瀏覽器整合檢查連線。如果未安裝，請喺下方免費下載。",
   "releaseDownloads": "到 GitHub 下載",
@@ -140,5 +140,8 @@
   "appearance": "外觀",
   "theme": "主題",
   "theme_dark": "深色",
-  "theme_light": "淺色"
+  "theme_light": "淺色",
+  "about": "關於",
+  "duplicate_download": "同名檔案已存在。新副本將儲存為 {{name}}。",
+  "portable_updates_help": "可攜版更新經驗證後會在此資料夾內安裝，設定和下載內容會保留。"
 }

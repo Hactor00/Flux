@@ -95,6 +95,23 @@ def refresh_published(stage, names, existing, version, release_info, previous):
         raise
 
 
+def finalize_portableapps(path):
+    temporary = path.with_suffix('.layout.zip')
+    with zipfile.ZipFile(path) as source, zipfile.ZipFile(temporary, 'w', zipfile.ZIP_DEFLATED) as output:
+        for entry in source.infolist():
+            if entry.filename != 'FluxPortable/FluxPortable.pdb':
+                output.writestr(entry, source.read(entry))
+        for name in ('FluxPortable/Data/', 'FluxPortable/Downloads/'):
+            if name not in output.namelist():
+                output.writestr(zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0)), b'')
+    with zipfile.ZipFile(path) as original, zipfile.ZipFile(temporary) as finalized:
+        assert not any(name.endswith('.pdb') for name in finalized.namelist())
+        for entry in finalized.infolist():
+            if not entry.is_dir():
+                assert finalized.read(entry) == original.read(entry.filename), entry.filename
+    temporary.replace(path)
+
+
 def main():
     stage = Path(sys.argv[1]).resolve()
     version = read_json("package.json")["version"]
@@ -128,13 +145,16 @@ def main():
             "scripts/build-linux-release.sh", "scripts/build-extensions.mjs",
             "scripts/build-media-runtime.sh", "scripts/prepare-release.ps1",
             "scripts/build-release.ps1", "scripts/prepare-extractor.ps1",
-            "scripts/portable-launcher.rs",
+            "scripts/portable-launcher.rs", "scripts/package-runtime.ps1",
         ]
+        if platform == "windows":
+            runtime_paths.remove("scripts/build-linux-release.sh")
+            runtime_paths.append(":(exclude)src-tauri/tauri.linux.conf.json")
         if platform == "linux":
             runtime_paths = [path for path in runtime_paths if path not in (
                 "scripts/build-media-runtime.sh", "scripts/prepare-release.ps1",
                 "scripts/build-release.ps1", "scripts/prepare-extractor.ps1",
-                "scripts/portable-launcher.rs",
+                "scripts/portable-launcher.rs", "scripts/package-runtime.ps1",
             )]
         subprocess.run(["git", "diff", "--quiet", workflow["head_sha"], "HEAD", "--", *runtime_paths], check=True)
     original_sums = {}
@@ -143,9 +163,10 @@ def main():
         if Path(name).name != name or digest(stage / name) != checksum:
             raise RuntimeError("Original Windows artifact checksum mismatch")
         original_sums[name] = checksum
-    for suffix in ("windows-x64.zip", "portableapps.zip", "media-source.zip", "chrome.zip", "firefox.zip", "firefox-120.zip", "source.zip"):
+    for suffix in ("windows-x64.zip", "portableapps.zip", "media-windows-x64.zip", "extractor-windows-x64.zip", "torrent-windows-x64.zip", "media-source.zip", "chrome.zip", "firefox.zip", "firefox-120.zip", "source.zip"):
         if f"Flux-{version}-{suffix}" not in original_sums:
             raise RuntimeError(f"Original checksums omit {suffix}")
+    finalize_portableapps(stage / f"Flux-{version}-portableapps.zip")
     installer = stage / f"Flux_{version}_x64-setup.exe"
     if windows["version"] != version or digest(installer) != windows["installer"]["sha256"]:
         raise RuntimeError("Installer does not match its installation test")
@@ -159,23 +180,9 @@ def main():
     expected_rpm = linux["package_sha256"]
     if digest(stage / f"Flux-{version}-linux-x86_64.rpm") != expected_rpm:
         raise RuntimeError("RPM does not match installed-package validation")
-    original_portable = portable.with_suffix(".original.zip")
-    portable.rename(original_portable)
-    with zipfile.ZipFile(original_portable) as source, zipfile.ZipFile(portable, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as output:
-        for entry in source.infolist():
-            relative = entry.filename.removeprefix(prefix)
-            if relative in ("README.md", "README.tr.md") or relative.startswith("docs/"):
-                continue
-            with source.open(entry) as incoming, output.open(entry, "w") as destination:
-                shutil.copyfileobj(incoming, destination)
-        paths = [Path("README.md"), Path("README.tr.md")]
-        for path in paths:
-            entry = zipfile.ZipInfo(prefix + path.as_posix(), (1980, 1, 1, 0, 0, 0))
-            entry.compress_type = zipfile.ZIP_DEFLATED
-            entry.external_attr = 0o644 << 16
-            output.writestr(entry, path.read_bytes())
-    original_portable.unlink()
     source_archive = stage / f"Flux-{version}-source.zip"
+    with zipfile.ZipFile(source_archive) as built_source:
+        runtime_manifest = built_source.read("crates/core/resources/runtime-windows.json")
     subprocess.run(["git", "archive", "--format=zip", f"--output={source_archive}", "HEAD"], check=True)
     validation_report = stage / "windows-validation" / "release.json"
     validated_archive = source_archive.with_suffix(".validated.zip")
@@ -185,6 +192,8 @@ def main():
             if entry.filename == "docs/validation/release.json":
                 contents = validation_report.read_bytes()
                 report_included = True
+            elif entry.filename == "crates/core/resources/runtime-windows.json":
+                contents = runtime_manifest
             else:
                 contents = original.read(entry)
             output.writestr(entry, contents)
@@ -198,12 +207,15 @@ def main():
     update = manifest["platforms"]["windows-x86_64"]
     if update["url"] != f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/{tag}/{installer.name}" or update["signature"] != (stage / (installer.name + ".sig")).read_text().strip():
         raise RuntimeError("Updater signature or download target changed")
+    portable_update = manifest["platforms"]["windows-x86_64-portable"]
+    if portable_update["url"] != f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/{tag}/{portable.name}" or portable_update["signature"] != (stage / (portable.name + ".sig")).read_text().strip():
+        raise RuntimeError("Portable update signature changed")
     release_info = read_json(stage / "release-info.json")
     release_info.pop("platform", None)
     release_info.update({"source_commit": run("git", "rev-parse", "HEAD"), "platforms": ["Windows x64", "Linux x86_64 RPM"], "windows_run": os.environ["WINDOWS_RUN"], "linux_run": os.environ["LINUX_RUN"]})
     release_info["linux"] = {"distribution_tested": "Fedora 43", "architecture": "x86_64", "rpm_signed": False, "package_sha256": expected_rpm}
     (stage / "release-info.json").write_text(json.dumps(release_info, indent=2) + "\n")
-    names = [f"Flux_{version}_x64-setup.exe", f"Flux-{version}-windows-x64.zip", f"Flux-{version}-portableapps.zip", f"Flux-{version}-media-source.zip", f"Flux-{version}-linux-x86_64.rpm", f"Flux-{version}-chrome.zip", f"Flux-{version}-firefox.zip", f"Flux-{version}-firefox-120.zip", f"Flux-{version}-source.zip", f"Flux_{version}_x64-setup.exe.sig", "latest.json", "release-info.json"]
+    names = [f"Flux_{version}_x64-setup.exe", f"Flux-{version}-windows-x64.zip", f"Flux-{version}-portableapps.zip", f"Flux-{version}-media-windows-x64.zip", f"Flux-{version}-extractor-windows-x64.zip", f"Flux-{version}-torrent-windows-x64.zip", f"Flux-{version}-media-source.zip", f"Flux-{version}-linux-x86_64.rpm", f"Flux-{version}-chrome.zip", f"Flux-{version}-firefox.zip", f"Flux-{version}-firefox-120.zip", f"Flux-{version}-source.zip", f"Flux_{version}_x64-setup.exe.sig", f"Flux-{version}-windows-x64.zip.sig", "latest.json", "release-info.json"]
     checksums = {name: digest(stage / name) for name in names}
     (stage / "SHA256SUMS.txt").write_text("".join(f"{checksums[name]}  {name}\n" for name in sorted(names)))
     names.append("SHA256SUMS.txt")

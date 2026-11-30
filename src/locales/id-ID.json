@@ -264,7 +264,7 @@
   "preview_not_ready": "Data video yang dapat dibaca belum cukup. Coba lagi nanti.",
   "refresh_preview": "Segarkan pratinjau",
   "preview_download_hint": "Satu bingkai dari data yang diunduh. Ketersediaan bergantung pada format video.",
-  "portable_updates_help": "Pembaruan portabel membuka halaman unduhan. Tutup Flux, ganti berkas aplikasi, dan pertahankan folder Data.",
+  "portable_updates_help": "Pembaruan portabel diverifikasi dan diterapkan di folder ini. Pengaturan dan unduhan tetap tersimpan.",
   "download_finished": "Unduhan selesai",
   "theme_system": "Sistem",
   "compact_list": "Daftar ringkas",
@@ -283,5 +283,7 @@
   "usage_deletion_pending": "Berbagi dinonaktifkan. Catatan lama akan dihapus saat terhubung ke internet.",
   "usage_privacy": "Apa yang dibagikan?",
   "usage_privacy_text": "Saat aplikasi digunakan, ID instalasi acak, tanggal UTC, versi aplikasi, sistem operasi dan versi pemberitahuan dikirim ke fluxdownload.org maksimal sekali sehari. Tidak ada tautan unduhan, nama berkas, isi, nama atau email yang dikirim. Disimpan 35 hari. Penyedia hosting menerima IP dan mungkin mencatatnya. Menonaktifkan meminta penghapusan. Ini menghitung instalasi yang menyetujui, bukan jumlah orang pasti. Detail dan kontak ada di pemberitahuan privasi.",
-  "transparency": "Tampilan transparan"
+  "transparency": "Tampilan transparan",
+  "about": "Tentang",
+  "duplicate_download": "File dengan nama ini sudah ada. Salinan baru disimpan sebagai {{name}}."
 }

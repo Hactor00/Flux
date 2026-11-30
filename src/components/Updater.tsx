@@ -3,7 +3,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { useTranslation } from "react-i18next";
 import { check, type Update } from "@tauri-apps/plugin-updater";
 import { getVersion } from "@tauri-apps/api/app";
-import { relaunch } from "@tauri-apps/plugin-process";
+import { relaunch, exit } from "@tauri-apps/plugin-process";
 import { api, desktop } from "../api";
 import { compareVersions } from "../update-version.js";
 import { releaseUpdateResource } from "../update-resource";
@@ -114,7 +114,13 @@ export function Updater({ startup = false }: { startup?: boolean }) {
     };
   }, [startup]);
   async function install() {
-    if ((linux || portable) && releaseVersion) {
+    if (portable && !linux && releaseVersion) {
+      setBusy(true); setNotice(t("downloading_update"));
+      try { await api.updatePortable(); await exit(0); }
+      catch (error) { setNotice(String(error)); setBusy(false); }
+      return;
+    }
+    if (linux && releaseVersion) {
       await api.openReleasePage().catch((error) => setNotice(String(error)));
       return;
     }
@@ -242,7 +248,7 @@ export function Updater({ startup = false }: { startup?: boolean }) {
                 onClick={() => void install()}
               >
                 <ArrowDownToLine size={16} />
-                {t(linux || portable ? "release_downloads" : "update_now")}
+                {t(linux ? "release_downloads" : "update_now")}
               </button>
             </div>
           </Dialog.Content>

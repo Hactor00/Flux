@@ -1,3 +1,4 @@
+import { cliPath } from "./test-cli.mjs";
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { createServer } from "node:http";
@@ -183,7 +184,7 @@ function command(action, payload = {}) {
 try {
   registry("write", manifestPath);
   cli = spawn(
-    join(binary, "flux-cli.exe"),
+    cliPath(binary),
     [
       "--data",
       data,
@@ -212,7 +213,7 @@ try {
   await new Promise((r) => portServer.listen(0, "127.0.0.1", r));
   driverPort = portServer.address().port;
   await new Promise((r) => portServer.close(r));
-  gecko = spawn(driver, ["--port", String(driverPort)], {
+  gecko = spawn(driver, ["--port", String(driverPort), ...(process.argv.includes("--modern") ? ["--allow-system-access"] : [])], {
     env: environment,
     windowsHide: true,
     stdio: ["ignore", "ignore", "pipe"],
@@ -239,7 +240,6 @@ try {
               // headless mode used by the local integration checks.
               "-headless",
               "-no-remote",
-              "-remote-allow-system-access",
             ],
             prefs: {
               "browser.shell.checkDefaultBrowser": false,
@@ -402,7 +402,11 @@ if(message.action==='close'){root.querySelector('.close').click();dispatchEvent(
       },
     ],
   });
-  const afterDrag = await command("hud", { hudAction: "geometry" });
+  let afterDrag;
+  await until(async () => {
+    afterDrag = await command("hud", { hudAction: "geometry" });
+    return afterDrag.left < 30 && afterDrag.top < 30;
+  });
   assert.notEqual(afterDrag.transform, beforeDrag.transform);
   assert.ok(
     afterDrag.left < 30 && afterDrag.top < 30,

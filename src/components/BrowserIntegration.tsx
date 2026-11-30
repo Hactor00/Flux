@@ -247,7 +247,7 @@ export function BrowserIntegrationSettings() {
       <Globe2 className="bridge-mark" size={32} />
       <h3>Chrome · Edge · Brave · Chromium · Firefox</h3>
       <IntegrationState status={status} />
-      {status?.registered && <p className="muted">{t("bridge_ready")}</p>}
+      {status?.connected && <p className="muted">{t("bridge_ready")}</p>}
       {status && !status.connected && (
         <p role="status">
           {t(checked ? "bridge_not_found" : "bridge_connection_help")}

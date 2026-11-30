@@ -10,7 +10,9 @@ export function isGecko(api = getBrowserApi()) {
 }
 
 export async function nativeAllowed(api = getBrowserApi()) {
+  const settings = await api.storage?.local?.get("integrationEnabled") || {};
+  if (settings.integrationEnabled === false) return false;
   if (!isGecko(api)) return true;
   // Read the persisted flag at each native boundary; storage events may arrive later.
-  return (await api.storage.local.get("nativeConsent")).nativeConsent === true;
+  return (await api.storage?.local?.get("nativeConsent"))?.nativeConsent === true;
 }

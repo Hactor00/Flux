@@ -1,5 +1,5 @@
 {
-  "version": "2.3.0",
+  "version": "3.0.0",
   "passed": true,
   "native_local_import": true,
   "native_v2_runtime_import": true,
@@ -11,7 +11,7 @@
   "piece_requests": 32,
   "render_sample": {
     "frames": 90,
-    "duration_ms": 1390.6999999999534,
+    "duration_ms": 1383.6000000000465,
     "maximum_interval_ms": 15.700000000000045
   },
   "webview_cleanup_warning": true,

@@ -1,3 +1,4 @@
+import { cliPath } from "./test-cli.mjs";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import {
@@ -28,7 +29,7 @@ await writeFile(join(data, "allowed-origins.json"), JSON.stringify([origin]));
 const env = { ...process.env, LOCALAPPDATA: root };
 const startCli = () =>
   spawn(
-    join(binary, "flux-cli.exe"),
+    cliPath(binary),
     ["--data", data, "--output", out, "serve", "--shutdown-file", stop],
     { env, windowsHide: true, stdio: ["ignore", "ignore", "pipe"] },
   );

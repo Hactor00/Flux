@@ -1,0 +1,13 @@
+{
+  "version": "3.0.0",
+  "url": "https://www.youtube.com/watch?v=waUdVfBRozk",
+  "resolved_formats": 8,
+  "output": "m4a",
+  "status": "complete",
+  "completed": 28251130,
+  "sha256": "2bdb95c61b86ec6b5833cc91adb4a772a45158fae85a635ab979d2e14256158b",
+  "yt_dlp": "2026.11.23",
+  "date": "2026-11-30",
+  "scope": "Isolated Flux CLI engine; public YouTube source; no account cookies; audio-only M4A output.",
+  "local_paths_and_credentials_removed": true
+}

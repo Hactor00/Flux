@@ -65,7 +65,7 @@ def main():
     run("/usr/lib/flux/yt-dlp", "--version")
     run("ffmpeg", "-version")
     run("ffprobe", "-version")
-    run("node", "--version")
+    assert run("/usr/lib/flux/node", "--version").strip().startswith("v24.")
     root = Path(tempfile.mkdtemp(prefix="flux-package-"))
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Fixture)
     threading.Thread(target=server.serve_forever, daemon=True).start()

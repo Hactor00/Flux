@@ -1722,7 +1722,7 @@ dependencies = [
 
 [[package]]
 name = "flux-cli"
-version = "2.7.0"
+version = "3.0.0"
 dependencies = [
  "anyhow",
  "axum",
@@ -1736,7 +1736,7 @@ dependencies = [
 
 [[package]]
 name = "flux-core"
-version = "2.7.0"
+version = "3.0.0"
 dependencies = [
  "anyhow",
  "axum",
@@ -1778,12 +1778,14 @@ dependencies = [
  "uuid",
  "windows-sys 0.61.2",
  "xmltree",
+ "zip",
 ]
 
 [[package]]
 name = "flux-desktop"
-version = "2.7.0"
+version = "3.0.0"
 dependencies = [
+ "anyhow",
  "drag",
  "flux-core",
  "fs2",
@@ -1809,7 +1811,7 @@ dependencies = [
 
 [[package]]
 name = "flux-native-host"
-version = "2.7.0"
+version = "3.0.0"
 dependencies = [
  "anyhow",
  "flux-core",
@@ -6150,9 +6152,9 @@ dependencies = [
 
 [[package]]
 name = "tauri-plugin-fs"
-version = "2.7.0"
+version = "2.7.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "213fae2d85d4b76b06de5915d1862db9fa74541171f9d2c15da6ac9bd6e788c6"
+checksum = "5d58eb1d4984e535f47a642ffec09a2da6f5c18a12b5902d12126cb7626d628b"
 dependencies = [
  "anyhow",
  "dunce",
@@ -8211,6 +8213,7 @@ checksum = "caa8cd6af31c3b31c6631b8f483848b91589021b28fffe50adada48d4f4d2ed1"
 dependencies = [
  "arbitrary",
  "crc32fast",
+ "flate2",
  "indexmap 2.14.2",
  "memchr",
 ]

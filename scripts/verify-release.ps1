@@ -13,7 +13,7 @@ if ((Get-FileHash -LiteralPath $installer).Hash.ToLowerInvariant() -ne $test.sha
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $zip = [System.IO.Compression.ZipFile]::OpenRead((Resolve-Path "release/Flux-$version-windows-x64.zip").Path)
 try {
-    foreach ($name in @('flux-desktop.exe','flux-cli.exe','flux-native-host.exe','ffmpeg.exe','ffprobe.exe','yt-dlp.exe','node.exe','libunwind.dll','WebView2Loader.dll','FluxTorrentBridge.dll','libtorrent-rasterbar.dll','libssl-3-x64.dll','libcrypto-3-x64.dll','libstdc++-6.dll','libgcc_s_seh-1.dll','libwinpthread-1.dll')) {
+    foreach ($name in @('flux-desktop.exe','flux-native-host.exe','libunwind.dll','WebView2Loader.dll')) {
         $entry = $zip.GetEntry("Flux-$version-windows-x64/$name")
         if (-not $entry) { throw "Portable archive omitted: $name" }
         $stream = $entry.Open()

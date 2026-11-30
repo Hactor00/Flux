@@ -108,6 +108,9 @@ impl Api {
         if let Some(bundled) = crate::bundled_runtime(name) {
             path = bundled;
         }
+        if let Some(runtime) = crate::runtime::executable(name) {
+            path = runtime;
+        }
         if cfg!(debug_assertions)
             && !path.exists()
             && directory.file_name().is_some_and(|name| name == "deps")

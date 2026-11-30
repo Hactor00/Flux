@@ -31,6 +31,19 @@
 !macroend
 
 !macro NSIS_HOOK_POSTINSTALL
+  ; Heavy tools from older packages are replaced by verified on-demand components.
+  Delete "$INSTDIR\ffmpeg.exe"
+  Delete "$INSTDIR\ffprobe.exe"
+  Delete "$INSTDIR\yt-dlp.exe"
+  Delete "$INSTDIR\node.exe"
+  Delete "$INSTDIR\flux-cli.exe"
+  Delete "$INSTDIR\FluxTorrentBridge.dll"
+  Delete "$INSTDIR\libtorrent-rasterbar.dll"
+  Delete "$INSTDIR\libssl-3-x64.dll"
+  Delete "$INSTDIR\libcrypto-3-x64.dll"
+  Delete "$INSTDIR\libstdc++-6.dll"
+  Delete "$INSTDIR\libgcc_s_seh-1.dll"
+  Delete "$INSTDIR\libwinpthread-1.dll"
   !insertmacro FLUX_SAVE_INSTALLER_LOCALE
   ExecWait '"$INSTDIR\flux-desktop.exe" --register-browser' $0
   ${If} $0 != 0

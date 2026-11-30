@@ -264,7 +264,7 @@
   "preview_not_ready": "Chưa đủ dữ liệu video có thể đọc. Hãy thử lại sau.",
   "refresh_preview": "Làm mới bản xem trước",
   "preview_download_hint": "Một khung hình từ dữ liệu đã tải. Khả năng xem phụ thuộc định dạng video.",
-  "portable_updates_help": "Bản di động mở trang tải để cập nhật. Đóng Flux, thay các tệp ứng dụng và giữ lại thư mục Data.",
+  "portable_updates_help": "Bản cập nhật di động được xác minh và áp dụng trong thư mục này. Cài đặt và tệp tải xuống được giữ nguyên.",
   "download_finished": "Tải xuống hoàn tất",
   "theme_system": "Hệ thống",
   "compact_list": "Danh sách gọn",
@@ -283,5 +283,7 @@
   "usage_deletion_pending": "Đã tắt chia sẻ. Bản ghi cũ sẽ được xóa khi có kết nối mạng.",
   "usage_privacy": "Dữ liệu nào được chia sẻ?",
   "usage_privacy_text": "Khi dùng ứng dụng, mã cài đặt ngẫu nhiên, ngày UTC, phiên bản ứng dụng, hệ điều hành và phiên bản thông báo được gửi đến fluxdownload.org tối đa một lần mỗi ngày. Không gửi liên kết tải, tên tệp, nội dung, tên hay email. Lưu 35 ngày. Nhà cung cấp máy chủ nhận IP và có thể ghi nhật ký. Tắt chia sẻ sẽ yêu cầu xóa. Đây là số bản cài đặt đồng ý, không phải số người chính xác. Chi tiết và liên hệ trong thông báo quyền riêng tư.",
-  "transparency": "Giao diện trong suốt"
+  "transparency": "Giao diện trong suốt",
+  "about": "Giới thiệu",
+  "duplicate_download": "Đã có tệp cùng tên. Bản sao mới sẽ được lưu thành {{name}}."
 }

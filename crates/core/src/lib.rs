@@ -22,6 +22,7 @@ pub mod portable;
 pub mod preferences;
 pub mod protocol;
 pub mod release;
+pub mod runtime;
 mod secrets;
 pub mod seeding;
 pub mod signing;
@@ -47,7 +48,16 @@ pub use torrent_watch::{TorrentWatch, WatchMode, WatchReport};
 pub fn bundled_runtime(name: &str) -> Option<std::path::PathBuf> {
     let current = std::env::current_exe().ok()?;
     let parent = current.parent()?;
-    let candidates = vec![parent.join(name), parent.join("resources").join(name)];
+    let mut candidates = vec![parent.join(name), parent.join("resources").join(name)];
+    if cfg!(debug_assertions) {
+        // Cargo 1.100 also places test executables under debug/build/<crate>/<hash>/out.
+        if let Some(build) = parent.ancestors().take(6).find(|path| {
+            path.file_name()
+                .is_some_and(|name| name == "debug" || name == "release")
+        }) {
+            candidates.push(build.join(name));
+        }
+    }
     #[cfg(target_os = "linux")]
     let candidates = candidates
         .into_iter()

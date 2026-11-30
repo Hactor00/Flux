@@ -15,7 +15,7 @@ try {
     $env:PATH = (Join-Path $root 'bin') + ';' + $previousPath
     $definitions = @('-DBOOST_ASIO_NO_DEPRECATED','-DBOOST_SYSTEM_USE_UTF8','-DBOOST_ASIO_ENABLE_CANCELIO','-DWIN32_LEAN_AND_MEAN','-DTORRENT_ABI_VERSION=2','-DTORRENT_USE_OPENSSL','-DTORRENT_USE_LIBCRYPTO','-DTORRENT_SSL_PEERS','-DOPENSSL_NO_SSL2','-DOPENSSL_NO_SSL3','-DOPENSSL_NO_TLS1','-DOPENSSL_NO_TLS1_1','-DOPENSSL_NO_DTLS1')
     $output = Join-Path $root 'bin/FluxTorrentBridge.dll'
-    & $compiler '-std=c++17' '-O2' '-shared' '-fvisibility=hidden' @definitions '-I' (Join-Path $root 'include') 'native/torrent/bridge.cpp' '-L' (Join-Path $root 'lib') '-ltorrent-rasterbar' '-lssl' '-lcrypto' '-lbcrypt' '-lws2_32' '-liphlpapi' '-lcrypt32' '-o' $output
+    & $compiler '-std=c++17' '-O2' '-shared' '-fvisibility=hidden' '-Wl,--no-insert-timestamp' @definitions '-I' (Join-Path $root 'include') 'native/torrent/bridge.cpp' '-L' (Join-Path $root 'lib') '-ltorrent-rasterbar' '-lssl' '-lcrypto' '-lbcrypt' '-lws2_32' '-liphlpapi' '-lcrypt32' '-o' $output
     if ($LASTEXITCODE -ne 0) { throw 'Native torrent bridge compilation failed.' }
     New-Item -ItemType Directory -Force target/debug,target/release | Out-Null
     foreach ($directory in @('target/debug','target/release')) {

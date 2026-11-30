@@ -48,6 +48,9 @@ pub(crate) fn executable(name: &str) -> PathBuf {
     } else {
         name.to_owned()
     };
+    if let Some(path) = crate::runtime::executable(&bundled_name) {
+        return path;
+    }
     if let Some(path) = crate::bundled_runtime(&bundled_name) {
         return path;
     }
@@ -165,6 +168,7 @@ async fn hls_options(input: &mut Command, executable: &str) -> Result<()> {
     Ok(())
 }
 pub async fn inspect_media(url: &str, referer: Option<&str>) -> Result<MediaInfo> {
+    crate::runtime::ensure("ffprobe").await?;
     model::validate_url(url)?;
     if let Some(referer) = referer {
         model::validate_url(referer)?;
@@ -315,6 +319,7 @@ pub(crate) async fn assemble(
     concat: Option<&Path>,
     gateway: &crate::media_cache::Gateway,
 ) -> Result<()> {
+    crate::runtime::ensure("ffmpeg").await?;
     let mut command = command("ffmpeg");
     command.args([
         "-hide_banner",
@@ -421,7 +426,7 @@ pub(crate) async fn assemble(
     } else {
         None
     };
-    if media.is_some_and(|m| matches!(m.container.as_str(), "mp3" | "mka")) {
+    if media.is_some_and(|m| matches!(m.container.as_str(), "mp3" | "mka" | "m4a" | "opus")) {
         command.arg("-vn");
     } else if let Some(index) = media.and_then(|m| m.video_stream) {
         command.args(["-map", &format!("0:{index}")]);
@@ -501,6 +506,12 @@ pub(crate) async fn assemble(
     let container = media.map(|m| m.container.as_str()).unwrap_or("mp4");
     if container == "mp3" {
         command.args(["-c:a", "libmp3lame", "-q:a", "2", "-f", "mp3"]);
+    } else if container == "m4a" {
+        command.args(["-c:a", "aac", "-b:a", "192k", "-f", "mp4"]);
+    } else if container == "opus" {
+        command.args([
+            "-c:a", "opus", "-strict", "-2", "-b:a", "128k", "-f", "opus",
+        ]);
     } else if container == "mka" {
         command.args(["-c:a", "copy", "-f", "matroska"]);
     } else {

@@ -42,9 +42,9 @@ const dependencies = {
   "@tauri-apps/api/app": moduleUrl(
     "export const getVersion=async()=>globalThis.fluxUpdaterFixture.version;",
   ),
-  "@tauri-apps/plugin-process": moduleUrl("export const relaunch=async()=>{};"),
+  "@tauri-apps/plugin-process": moduleUrl("export const relaunch=async()=>{}; export const exit=async()=>{globalThis.fluxUpdaterFixture.exited=true;};"),
   "../api": moduleUrl(
-    "export const desktop=true; export const api={runtimePlatform:async()=>'windows',installationMode:async()=>globalThis.fluxUpdaterFixture.mode||'installed',latestReleaseVersion:async()=>'2.6.0',openReleasePage:async()=>{globalThis.fluxUpdaterFixture.opened=true;}};",
+    "export const desktop=true; export const api={runtimePlatform:async()=>'windows',installationMode:async()=>globalThis.fluxUpdaterFixture.mode||'installed',latestReleaseVersion:async()=>'3.0.1',updatePortable:async()=>{globalThis.fluxUpdaterFixture.portableUpdated=true;},openReleasePage:async()=>{globalThis.fluxUpdaterFixture.opened=true;}};",
   ),
   "../update-version.js": new URL("../src/update-version.js", import.meta.url)
     .href,
@@ -91,14 +91,16 @@ async function click(label) {
 }
 const dialog = () => document.querySelector('[role="dialog"]');
 
-test("portable 2.5 upgrade opens the portable release instead of running an installed-app updater", async () => {
-  const fixture = {version:'2.5.0',mode:'portable',check:async()=>{throw Error('Installer updater must not run for portable data');}};
+test("portable updates use their own verified installer instead of the installed-app updater or a browser redirect", async () => {
+  const fixture = {version:'3.0.0',mode:'portable',check:async()=>{throw Error('Installed updater must not run for portable data');}};
   await mount(fixture,async()=>{
     await click('check_updates');
-    assert.match(dialog().textContent,/2\.6\.0/);
+    assert.match(dialog().textContent,/3\.0\.1/);
     assert.match(document.body.textContent,/portable_updates_help/);
-    await click('release_downloads');
-    assert.equal(fixture.opened,true);
+    await click('update_now');
+    assert.equal(fixture.portableUpdated,true);
+    assert.equal(fixture.exited,true);
+    assert.equal(fixture.opened,undefined);
   });
 });
 

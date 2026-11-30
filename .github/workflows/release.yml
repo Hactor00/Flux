@@ -105,6 +105,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Firefox extension validation failed.' }
           ./scripts/package-browser-stores.ps1
           ./scripts/verify-browser-stores.ps1
+          node ./scripts/test-chrome-extension-ui.mjs
+          if ($LASTEXITCODE -ne 0) { throw 'Extension popup and settings interaction failed.' }
       - name: Prepare pinned fixture encoder
         shell: pwsh
         run: ./scripts/prepare-test-runtime.ps1
@@ -160,6 +162,9 @@ jobs:
             release/Flux_${{ steps.plan.outputs.version }}_x64-setup.exe
             release/Flux-${{ steps.plan.outputs.version }}-windows-x64.zip
             release/Flux-${{ steps.plan.outputs.version }}-portableapps.zip
+            release/Flux-${{ steps.plan.outputs.version }}-media-windows-x64.zip
+            release/Flux-${{ steps.plan.outputs.version }}-extractor-windows-x64.zip
+            release/Flux-${{ steps.plan.outputs.version }}-torrent-windows-x64.zip
             release/Flux-${{ steps.plan.outputs.version }}-media-source.zip
             release/Flux-${{ steps.plan.outputs.version }}-chrome.zip
             release/Flux-${{ steps.plan.outputs.version }}-firefox.zip
@@ -209,7 +214,7 @@ jobs:
         run: |
           ./scripts/prepare-firefox-tests.ps1
           $legacyGecko = ./scripts/prepare-gecko-isolation.ps1 -Version '120.0'
-          $modernGecko = ./scripts/prepare-gecko-isolation.ps1 -Version '157.0.1'
+          $modernGecko = ./scripts/prepare-gecko-isolation.ps1 -Version '160.0'
           function Test-Gecko([string]$Runtime, [switch]$Modern, [switch]$Store) {
             $testArguments = @('./scripts/test-firefox.mjs','target/release',$Runtime,'.tools/firefox/geckodriver.exe')
             if ($Modern) { $testArguments += '--modern' }
@@ -235,6 +240,7 @@ jobs:
           Test-Gecko -Runtime $modernGecko -Modern -Store
           ./scripts/test-installer.ps1
           ./scripts/test-upgrade.ps1
+          ./scripts/test-portable-update.ps1
           node ./scripts/test-daily-use.mjs target/release
           if ($LASTEXITCODE -ne 0) { throw 'Native daily-use tests failed.' }
           node ./scripts/test-download-feedback.mjs target/release
@@ -247,15 +253,21 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Torrent watch folder window tests failed.' }
           node ./scripts/test-chrome-hud.mjs
           if ($LASTEXITCODE -ne 0) { throw 'Chromium HUD layout failed.' }
-          node ./scripts/test-chrome-extension-ui.mjs
-          if ($LASTEXITCODE -ne 0) { throw 'Extension popup and settings interaction failed.' }
-      - name: Record validation and verify package contents
+      - name: Record validation
         shell: pwsh
         run: |
           node ./scripts/record-hud-validation.mjs
           if ($LASTEXITCODE -ne 0) { throw 'HUD validation record failed.' }
           node ./scripts/record-release-validation.mjs
           if ($LASTEXITCODE -ne 0) { throw 'Release validation record failed.' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validation-windows-x64
+          path: docs/validation/release.json
+          if-no-files-found: error
+      - name: Verify package contents
+        shell: pwsh
+        run: |
           ./scripts/export-release.ps1
           ./scripts/verify-release.ps1
       - name: Upload immutable signing input
@@ -292,11 +304,6 @@ jobs:
         with:
           name: release-${{ matrix.artifact }}
           path: public-release/*
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        with:
-          name: validation-windows-x64
-          path: docs/validation/release.json
           if-no-files-found: error
       - name: Preserve failed validation diagnostics
         if: failure()

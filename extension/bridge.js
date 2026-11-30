@@ -1,14 +1,16 @@
-import { getBrowserApi, isGecko, nativeAllowed } from "./browser-api.js";
+import { getBrowserApi, nativeAllowed } from "./browser-api.js";
 import { HOST } from "./shared.js";
 const MAX_OUTBOX_BYTES = 8 * 1024 * 1024;
 
 export class NativeBridge {
   #port;
+  #generation = 0;
   #pending = new Map();
   get connected() {
     return !!this.#port;
   }
   disconnect() {
+    this.#generation++;
     const port = this.#port;
     this.#port = undefined;
     for (const pending of this.#pending.values()) {
@@ -19,10 +21,12 @@ export class NativeBridge {
     port?.disconnect();
   }
   async request(command, payload, requestId = crypto.randomUUID()) {
-    if (isGecko() && !(await nativeAllowed()))
+    const generation = this.#generation;
+    if (!(await nativeAllowed()))
       throw new Error(
         "Enable local Flux data transfer in the extension settings",
       );
+    if (generation !== this.#generation) throw new Error("Desktop connection closed");
     if (!this.#port) {
       this.#port = getBrowserApi().runtime.connectNative(HOST);
       const port = this.#port;
@@ -60,9 +64,9 @@ export class NativeBridge {
           reject(new Error("Desktop request timed out"));
         },
         command === "resolve" || command === "resolve_collection"
-          ? 125000
+          ? 490000
           : command === "inspect"
-            ? 55000
+            ? 430000
             : command === "resolve_manifest"
               ? 25000
               : 15000,

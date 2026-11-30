@@ -1,0 +1,23 @@
+{
+  "version": "3.0.0",
+  "passed": true,
+  "default_off": true,
+  "no_identity_before_acceptance": true,
+  "later_seven_days": true,
+  "permanent_suppression": true,
+  "responsive_sizes": [
+    [
+      1180,
+      720
+    ],
+    [
+      760,
+      500
+    ],
+    [
+      640,
+      420
+    ]
+  ],
+  "local_paths_and_credentials_removed": true
+}

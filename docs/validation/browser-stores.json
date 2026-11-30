@@ -1,25 +1,26 @@
 {
+  "source_hashes_verified": true,
   "runtime_only": true,
-  "chromium_store_manifests_verified": true,
-  "time": "2026-10-26T22:35:11.6163953Z",
+  "version": "3.0.0",
+  "time": "2026-11-30T17:28:52.8746669Z",
+  "passed": true,
   "packages": [
     {
-      "name": "chrome",
-      "sha256": "b9d24945c5e4779c3f1084fc6d3f64e844c55fbc90e9a26ae27e6f5cee5753b2",
-      "files": 61
+      "sha256": "03e8931006877a58dd8203449aae152a13f92d5cd8f5fc8abecac269b7f375bb",
+      "files": 62,
+      "name": "chrome"
     },
     {
-      "name": "edge",
-      "sha256": "2a05985844ca19ecfcb01c05199ce526af57cc809ac9fecc6dc7febf8a95b40c",
-      "files": 61
+      "sha256": "03e8931006877a58dd8203449aae152a13f92d5cd8f5fc8abecac269b7f375bb",
+      "files": 62,
+      "name": "edge"
     },
     {
-      "name": "firefox",
-      "sha256": "9562686fca8214f8f36f2b936fc9ded17c7a470b7ef710071e63554066ba9c0c",
-      "files": 61
+      "sha256": "b241c59ea5f1795aead134b73e40f80a7ce86bd1742f0ea4403f8cec7d074e9e",
+      "files": 62,
+      "name": "firefox"
     }
   ],
-  "version": "2.7.0",
-  "passed": true,
-  "source_hashes_verified": true
+  "chromium_store_manifests_verified": true,
+  "local_paths_and_credentials_removed": true
 }

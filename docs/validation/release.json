@@ -1,18 +1,20 @@
 {
-  "version": "2.3.0",
-  "time": "2026-10-15T13:32:04.783Z",
+  "version": "3.0.0",
+  "time": "2026-11-30T17:37:58.164Z",
   "platform": "Windows x64",
   "environment": "GitHub Actions",
-  "binary_build_run": "38736529145",
-  "binary_source_commit": "7823141673c50d9cd4f3d51233c82dfe4f35e710",
-  "rust_tests": 124,
-  "extension_tests": 63,
-  "ui_data_tests": 15,
-  "automated_tests": 202,
+  "binary_build_run": "46450203907",
+  "binary_source_commit": "97d80ea0335006a18643f9d4cad94fc078c96c96",
+  "rust_tests": 153,
+  "extension_tests": 76,
+  "ui_data_tests": 24,
+  "automated_tests": 253,
   "browser_interception": {
-    "version": "2.3.0",
+    "version": "3.0.0",
     "passed": true,
-    "browser": "Chrome/154.0.8037.98",
+    "browser": "Chrome/158.0.8127.89",
+    "extension_id": "iheejmamcoeigoallciifjminjnnnlbj",
+    "distribution": "github-unpacked",
     "browser_prompt_for_download": true,
     "attachment_navigation": true,
     "browser_transfer_cancelled": true,
@@ -22,11 +24,11 @@
     "native_approval_foreground": true,
     "hud_media_native_acknowledged": true,
     "external_download_manager_isolated": true,
-    "task_id": "47e969ed-5ca5-4c99-b52b-6d701301c717"
+    "task_id": "09d3524c-67a2-4702-ad30-0f5e71de3873"
   },
   "browser_setup": {
     "passed": true,
-    "version": "2.3.0",
+    "version": "3.0.0",
     "automatic_background_registration": true,
     "background_does_not_dismiss_reminder": true,
     "first_foreground_guide_visible": true,
@@ -35,19 +37,92 @@
     "missing_registry_and_outdated_host_repaired": true,
     "browser_bindings_verified": 5,
     "settings_status_verified": true,
+    "registration_is_not_extension_presence": true,
+    "native_port_connection_and_disconnect_verified": true,
+    "settings_navigation_and_rtl_layout_verified": true,
+    "light_dark_theme_persistence_verified": true,
+    "application_version_read_verified": true,
     "registry_restoration_verified": true,
-    "time": "2026-10-15T13:29:29.874Z"
+    "time": "2026-11-30T17:34:48.694Z"
+  },
+  "updater_resource_close_main_and_settings_verified": true,
+  "upgrade_from_2_6_5": {
+    "file_hash_preserved": true,
+    "installer_sha256": "a13fc858ae0db09fa4be987600c10749e225da37fdaebbbf5f9787afbacefd33",
+    "passed": true,
+    "from_version": "2.7.0",
+    "version": "3.0.0",
+    "history_preserved": true,
+    "firefox_identities_registered": true,
+    "settings_preserved": true
+  },
+  "usage_statistics": {
+    "version": "3.0.0",
+    "passed": true,
+    "default_off": true,
+    "no_identity_before_acceptance": true,
+    "later_seven_days": true,
+    "permanent_suppression": true,
+    "responsive_sizes": [
+      [
+        1180,
+        720
+      ],
+      [
+        760,
+        500
+      ],
+      [
+        640,
+        420
+      ]
+    ]
+  },
+  "download_feedback": {
+    "version": "3.0.0",
+    "media_source_size_before_approval": true,
+    "native_expand_collapse_fits": true,
+    "compact_controls_verified": true,
+    "completion_window_once": true,
+    "completion_file_actions_visible": true,
+    "history_does_not_reopen": true,
+    "selection_empty_space": true,
+    "selection_escape": true,
+    "selection_filter": true,
+    "state_appropriate_actions": true,
+    "passed": true
+  },
+  "window_layout": {
+    "version": "3.0.0",
+    "passed": true,
+    "locales": 20,
+    "portal_resize_attached": true,
+    "compact_footer_visible": true,
+    "expand_collapse_fits": true,
+    "checkbox_size_verified": true,
+    "surfaces": [
+      "download",
+      "details",
+      "complete",
+      "power",
+      "settings",
+      "updater",
+      "consent",
+      "confirm",
+      "main"
+    ],
+    "scope": "Production UI in isolated Chromium with fixture native IPC; native geometry is checked separately."
   },
   "test_evidence": {
-    "core_run_id": "38736529145",
-    "core_source_commit": "7823141673c50d9cd4f3d51233c82dfe4f35e710",
-    "core_log_updated": "2026-10-15T13:26:52.811Z",
-    "frontend_log_updated": "2026-10-15T13:25:00.564Z",
+    "core_run_id": "46450203907",
+    "core_source_commit": "97d80ea0335006a18643f9d4cad94fc078c96c96",
+    "core_log_updated": "2026-11-30T17:32:34.110Z",
+    "frontend_log_updated": "2026-11-30T17:27:19.752Z",
     "core_engine_changed_in_hud_repair": true,
-    "core_scope": "Rust, desktop, formatting and Clippy checks passed in source-equivalent workflow 38736529145; this workflow revalidates browsers and installed packages"
+    "core_scope": "Rust, desktop, formatting and Clippy checks passed in source-equivalent workflow 46450203907; this workflow revalidates browsers and installed packages"
   },
   "locales": 20,
-  "locale_keys": 237,
+  "locale_keys": 287,
   "clippy": "workspace/all-targets/all-features -D warnings passed",
   "format": "passed",
   "frontend_build": "strict TypeScript + Vite production build passed",
@@ -79,7 +154,7 @@
     "Clean release and SignPath submission workflow"
   ],
   "daily_use": {
-    "version": "2.3.0",
+    "version": "3.0.0",
     "power_os_actions_executed": false,
     "passed": true,
     "startup_registry_verified": true,
@@ -95,29 +170,30 @@
     "window_close_cancels_countdown": true,
     "exit_app_after_countdown_verified": true,
     "startup_registry_restored": true,
-    "time": "2026-10-15T13:31:24.136Z"
+    "time": "2026-11-30T17:37:03.912Z"
   },
   "installer": {
-    "desktop_cold_start": true,
-    "installer_filename": "Flux_2.3.0_x64-setup.exe",
-    "native_registration_verified": true,
-    "native_windows_verified": true,
-    "version": "2.3.0",
+    "installer_filename": "Flux_3.0.0_x64-setup.exe",
     "firefox_registration_verified": true,
-    "passed": true,
-    "uninstall_preserves_data": true,
-    "automatic_startup_registration_verified": true,
-    "native_browser_bindings_verified": 5,
     "native_torrent_window_verified": true,
+    "uninstall_preserves_data": true,
+    "installed_binary_hashes_verified": true,
+    "active_native_host_upgrade_verified": true,
+    "native_browser_bindings_verified": 5,
+    "passed": true,
     "uninstall_removes_owned_startup": true,
     "bundled_runtime_verified": true,
-    "installed_binary_hashes_verified": true,
-    "time": "2026-10-15T13:30:43.6330093Z",
-    "sha256": "6a9b50f16eec59c5333b1a681bd8072cf596d5cbef50dd95e0638a6eae200ac1",
-    "one_time_browser_guidance_verified": true,
+    "native_windows_verified": true,
+    "native_registration_verified": true,
+    "automatic_startup_registration_verified": true,
+    "sha256": "a13fc858ae0db09fa4be987600c10749e225da37fdaebbbf5f9787afbacefd33",
     "installed_extension_sources_verified": true,
+    "version": "3.0.0",
+    "registry_restoration_verified": true,
+    "time": "2026-11-30T17:36:05.7400745Z",
     "idempotent_repair_remove_verified": true,
-    "registry_restoration_verified": true
+    "one_time_browser_guidance_verified": true,
+    "desktop_cold_start": true
   },
   "native_windows": {
     "passed": true,
@@ -130,12 +206,13 @@
     "settings_window_verified": true,
     "top_menu_settings_verified": true,
     "seeding_accounts_updates_panels_verified": true,
+    "updater_resource_close_main_and_settings_verified": true,
     "start_timestamp_verified": true,
     "history_timestamp_verified": true,
     "completion_timestamp_persisted": true,
-    "task": "c3dbdf74-9f85-473d-8bf2-694b94d63e0d",
+    "task": "bbee19d8-7966-4990-bf03-4f0ebbe47a62",
     "sha256": "51510ba467b06c4f337190ef80336d0fb6b7ef8b2fd2cfb950147dedcf8a7dc1",
-    "time": "2026-10-15T13:29:51.461Z"
+    "time": "2026-11-30T17:35:14.417Z"
   },
   "native_ipc": {
     "passed": true,
@@ -146,7 +223,10 @@
     "active_shutdown_resume": true,
     "authenticated_requests": 20,
     "sha256": "bb30230b4a79b25f8db24b49b7e3b385d8e9b623a74f7be79fcc6e2a9d44fb3e",
-    "time": "2026-10-15T13:29:39.557Z"
+    "time": "2026-11-30T17:34:58.114Z",
+    "version": "3.0.0",
+    "local_paths_and_credentials_removed": true,
+    "passive_checks_do_not_start_desktop": true
   },
   "native_media_window": {
     "passed": true,
@@ -161,10 +241,10 @@
     "final_size_exact": true,
     "duration": 8.021333,
     "sha256": "3bd5da94c00686e607a7b160f2c2bdb132fbc56ade7b922b0d986146ede593ca",
-    "time": "2026-10-15T13:30:18.581Z"
+    "time": "2026-11-30T17:35:40.410Z"
   },
   "native_torrent_window": {
-    "version": "2.3.0",
+    "version": "3.0.0",
     "passed": true,
     "native_local_import": true,
     "native_v2_runtime_import": true,
@@ -176,13 +256,13 @@
     "piece_requests": 32,
     "render_sample": {
       "frames": 90,
-      "duration_ms": 1390.6999999999534,
+      "duration_ms": 1383.6000000000465,
       "maximum_interval_ms": 15.700000000000045
     },
     "webview_cleanup_warning": true
   },
   "native_torrent_watch_window": {
-    "version": "2.3.0",
+    "version": "3.0.0",
     "passed": true,
     "settings_visible": true,
     "background_import": true,
@@ -190,41 +270,42 @@
     "restart_duplicate_prevention": true
   },
   "browser_store_packages": {
-    "runtime_only": true,
-    "time": "2026-10-15T13:26:26.6506607Z",
     "source_hashes_verified": true,
+    "runtime_only": true,
+    "version": "3.0.0",
+    "time": "2026-11-30T17:28:52.8746669Z",
     "passed": true,
     "packages": [
       {
-        "name": "chrome",
-        "files": 59,
-        "sha256": "3a72cee1b143633280cef221e334f4b6c30f73acd0dd8e472c9a5d3975a0298f"
+        "sha256": "03e8931006877a58dd8203449aae152a13f92d5cd8f5fc8abecac269b7f375bb",
+        "files": 62,
+        "name": "chrome"
       },
       {
-        "name": "edge",
-        "files": 59,
-        "sha256": "3a72cee1b143633280cef221e334f4b6c30f73acd0dd8e472c9a5d3975a0298f"
+        "sha256": "03e8931006877a58dd8203449aae152a13f92d5cd8f5fc8abecac269b7f375bb",
+        "files": 62,
+        "name": "edge"
       },
       {
-        "name": "firefox",
-        "files": 59,
-        "sha256": "5d766bfa09f3611bc038e7392cb99584c15e6fcf411ce1b4d687bcb24ae1e6a3"
+        "sha256": "b241c59ea5f1795aead134b73e40f80a7ce86bd1742f0ea4403f8cec7d074e9e",
+        "files": 62,
+        "name": "firefox"
       }
     ],
-    "version": "2.3.0"
+    "chromium_store_manifests_verified": true
   },
   "hud_repair": {
-    "version": "2.3.0",
-    "time": "2026-10-15T13:32:04.329Z",
+    "version": "3.0.0",
+    "time": "2026-11-30T17:37:58.070Z",
     "passed": true,
-    "source_sha256": "8d57a1cbc34df8af5f7674ef4fd493a620dd7593f8184f5cccfa5edb48dc678c",
-    "extension_tests": 63,
-    "ui_data_tests": 15,
+    "source_sha256": "dc96f513cbb6cbb64f4222f9a3c01a47ba1b71267e1e38c315d13b141169a4fa",
+    "extension_tests": 76,
+    "ui_data_tests": 24,
     "frontend_build": "Strict TypeScript and Vite production build passed",
     "locales": 20,
-    "locale_keys": 237,
+    "locale_keys": 287,
     "chrome": {
-      "version": "Chrome/154.0.8037.98",
+      "version": "Chrome/158.0.8127.89",
       "scope": "Production HUD source and real native browser layout with an isolated bridge fixture",
       "passed": true,
       "free_viewport_drag": true,
@@ -248,7 +329,7 @@
         "registry_restoration_verified": true
       },
       {
-        "version": "157.0.1",
+        "version": "160.0",
         "installed_extension": true,
         "passed": true,
         "native_framing": true,
@@ -265,7 +346,7 @@
   },
   "firefox": [
     {
-      "version": "2.3.0",
+      "version": "3.0.0",
       "firefox": "120.0",
       "passed": true,
       "installed_extension": true,
@@ -292,11 +373,12 @@
       "fullscreen": true,
       "close_button": true,
       "popover_api": false,
-      "registry_restoration_verified": true
+      "registry_restoration_verified": true,
+      "extension_id": "flux@flux-download.local"
     },
     {
-      "version": "2.3.0",
-      "firefox": "157.0.1",
+      "version": "3.0.0",
+      "firefox": "160.0",
       "passed": true,
       "installed_extension": true,
       "native_framing": true,
@@ -322,7 +404,8 @@
       "fullscreen": true,
       "close_button": true,
       "popover_api": true,
-      "registry_restoration_verified": true
+      "registry_restoration_verified": true,
+      "extension_id": "flux@flux-download.local"
     }
   ],
   "firefox_lint": {
@@ -334,22 +417,45 @@
     "warnings": []
   },
   "binary_sha256": {
-    "flux-desktop.exe": "c81ca094becec3e703aae85833de2a8cd0785ae20ef694d12b89588198b455b2",
-    "flux-cli.exe": "50f11a65d51bc75a75762cd571be8b6def071c26d636a7063b57a311d9353ced",
-    "flux-native-host.exe": "a84277d89128306fa0540250555355c3c427ed789bc67070cc748b98d5f1d779",
-    "ffmpeg.exe": "b7c801e173e83d29c34a8d019abce4b13e54d36199f231a414eaeb5dbb431f23",
-    "ffprobe.exe": "b438e6e0fb6d4804dcce24a105fe575d0d2a0ef5344a0bf1a23f4f784e0392d2",
-    "yt-dlp.exe": "66674953fe251b89f4d08c5f0e35e0728679bd67ab3d7d05c0562af101dd3e7a",
-    "node.exe": "9a4eb5f1c29c6a2e93852ead46b999e284a6a5ca8bab4d4e241d587d025a52de",
+    "flux-desktop.exe": "330c83cad0b1d4b158b399ade8f1f216381e49dfc620dbe5a59547bd133b6200",
+    "flux-native-host.exe": "8e323a0c78afa219297094009972ca0d06c4a052d5988fa95a9c935dbd6f8d3d",
     "libunwind.dll": "b0636a4281610124704adb2be2edf5642e830d86c68b7f27dbc9c8154705a780",
-    "WebView2Loader.dll": "86545b66cdb0603bc26b626fb9ad610cb6e71f28d468f5ea66df23b03dda96d5",
-    "FluxTorrentBridge.dll": "c9a3c7a2b094f31b18617fce2850c7f7de276e47c090235ff4047a9a0dafeabc",
-    "libtorrent-rasterbar.dll": "c9fae493228aa69affbbb6b32eb95d7d822f03dcf8319123fa0b916cb5f24e08",
-    "libssl-3-x64.dll": "8b71cd694f8edfbddc76674111278db6bcdcde0dcd63b99238420193848e6dbf",
-    "libcrypto-3-x64.dll": "97308feea369b305e562c0098638a1b02a06f52ee9fcc4b8cf3da362ff563cf4",
-    "libstdc++-6.dll": "b70223508ddf99b98bacfb9d1484e729dcb9922982137f842e601a969da7a17c",
-    "libgcc_s_seh-1.dll": "08ab5e874e7ec066a4cbd0edd09d31779d6ee4d857ed84033d6b93b0334856c4",
-    "libwinpthread-1.dll": "76cc52adfcdb8c800813b2ae8da42a908934eb1ee54ce8e9744fc8d703c76ee1"
+    "WebView2Loader.dll": "86545b66cdb0603bc26b626fb9ad610cb6e71f28d468f5ea66df23b03dda96d5"
+  },
+  "optional_tools": {
+    "media": {
+      "files": {
+        "ffmpeg.exe": "379825df96eaf76a8ce0e8c8ec6d2b798c402797c1f7c69b80d29be1c359e5f5",
+        "ffprobe.exe": "0de86255958176fb72d3ffb5c368e0223c96742b4d9a9fc3dae6165bdc05d75e",
+        "FFmpeg-LICENSE.txt": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30",
+        "libxml2-LICENSE.txt": "5d4873884a890122a4b9b20ad56ac6f7da1d796a5bfcf04a427970ac96217626",
+        "LAME-LICENSE.txt": "bfe4a52dc4645385f356a8e83cc54216a293e3b6f1cb4f79f5fc0277abf937fd"
+      },
+      "url": "https://github.com/Hactor00/Flux/releases/download/v3.0.0/Flux-3.0.0-media-windows-x64.zip"
+    },
+    "extractor": {
+      "files": {
+        "yt-dlp.exe": "622ed48023cac1daa52a3bf3a6ac38f03514de214b5f0fa069389fd0f6d17e5c",
+        "node.exe": "9a4eb5f1c29c6a2e93852ead46b999e284a6a5ca8bab4d4e241d587d025a52de",
+        "Node-LICENSE.txt": "148eacf7863ef4329224a29398623077200a27194aa075569faf4a0a85566ca5",
+        "yt-dlp-LICENSE.txt": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c",
+        "yt-dlp-THIRD-PARTY-LICENSES.txt": "510233b06ab5222b087d3384ac82ee3f369fde9991fb71e08175d88b72383584"
+      },
+      "url": "https://github.com/Hactor00/Flux/releases/download/v3.0.0/Flux-3.0.0-extractor-windows-x64.zip"
+    },
+    "torrent": {
+      "files": {
+        "FluxTorrentBridge.dll": "556f54c5cd705a0595e482f18317d7e3c83eba819ddec29e79d55304b7302734",
+        "libtorrent-rasterbar.dll": "c9fae493228aa69affbbb6b32eb95d7d822f03dcf8319123fa0b916cb5f24e08",
+        "libssl-3-x64.dll": "8b71cd694f8edfbddc76674111278db6bcdcde0dcd63b99238420193848e6dbf",
+        "libcrypto-3-x64.dll": "97308feea369b305e562c0098638a1b02a06f52ee9fcc4b8cf3da362ff563cf4",
+        "libstdc++-6.dll": "b70223508ddf99b98bacfb9d1484e729dcb9922982137f842e601a969da7a17c",
+        "libgcc_s_seh-1.dll": "08ab5e874e7ec066a4cbd0edd09d31779d6ee4d857ed84033d6b93b0334856c4",
+        "libwinpthread-1.dll": "76cc52adfcdb8c800813b2ae8da42a908934eb1ee54ce8e9744fc8d703c76ee1",
+        "TORRENT-LICENSES.txt": "91f00d9c01f8786bc966e34777a5d4e2b376cf43be91266e0ce135d48842df43"
+      },
+      "url": "https://github.com/Hactor00/Flux/releases/download/v3.0.0/Flux-3.0.0-torrent-windows-x64.zip"
+    }
   },
   "signing": {
     "workflow_configured": true,
@@ -360,12 +466,12 @@
     "Native Windows sleep, hibernate and power-off were compiled and reviewed but not executed",
     "Physical OLE drops into third-party applications were not automated",
     "Silent clipboard persistence was tested without modifying the user clipboard",
-    "Historical external YouTube verification was not repeated",
+    "Live YouTube audio-only verification is recorded separately in live-media-3.0.0.json",
     "DRM, CAPTCHA, login challenges and opaque renewal APIs are not automatically solved",
     "Upstream reqwest HTTP/3 interface remains experimental and pinned",
     "This record covers Windows; Linux RPM and cross-platform results are recorded separately",
     "Live Debrid account entitlements were not tested; local provider HTTP contracts were tested",
-    "EV/OV certificate, SignPath and store credentials were not supplied",
+    "Authenticode publisher certificate and SignPath production signing are not configured; store review is independent",
     "A live GitHub update/install round trip was not run; signatures, checkpoints and NSIS installation were tested separately"
   ],
   "local_paths_and_credentials_removed": true

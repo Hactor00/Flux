@@ -7,7 +7,7 @@ on:
         type: boolean
         default: false
       verify_published_upgrade:
-        description: Test the published signed update through the real Flux 2.6.5 application
+        description: Test the published signed update through the real Flux 2.7.0 application
         type: boolean
         default: false
 permissions:
@@ -29,7 +29,23 @@ jobs:
         run: ./scripts/package-browser-stores.ps1
       - name: Verify runtime-only package contents
         run: ./scripts/verify-browser-stores.ps1
-      - name: Verify published in-app update from 2.6.5
+      - name: Capture current extension interface
+        run: node scripts/test-chrome-extension-ui.mjs
+      - uses: dtolnay/rust-toolchain@stable
+        if: inputs.verify_published_upgrade
+        with:
+          toolchain: "1.99.0"
+      - uses: Swatinem/rust-cache@v2
+        if: inputs.verify_published_upgrade
+      - name: Build matching profile verification CLI
+        if: inputs.verify_published_upgrade
+        shell: pwsh
+        run: |
+          cargo build --locked -p flux-cli
+          if ($LASTEXITCODE -ne 0) { throw 'Profile verification CLI build failed.' }
+          New-Item -ItemType Directory -Force target/release | Out-Null
+          Copy-Item -LiteralPath target/debug/flux-cli.exe -Destination target/release/flux-cli.exe
+      - name: Verify published in-app update from 2.7.0
         if: inputs.verify_published_upgrade
         run: ./scripts/test-published-upgrade.ps1
       - name: Sign Firefox for self-distribution
@@ -43,11 +59,14 @@ jobs:
           npx --yes web-ext@10.7.0 sign --source-dir extension-firefox-modern --channel unlisted --api-key "$env:AMO_JWT_ISSUER" --api-secret "$env:AMO_JWT_SECRET" --artifacts-dir .tools/browser-stores
           if ($LASTEXITCODE -ne 0) { throw 'Mozilla signing failed.' }
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: browser-store-packages
           path: |
             .tools/browser-stores/*.zip
             .tools/browser-stores/*.xpi
             .tools/browser-stores/SHA256SUMS.txt
+            .tools/extension-ui-validation/*.png
+            .tools/extension-ui-validation/report.json
             docs/validation/published-upgrade.json
           if-no-files-found: error

@@ -429,6 +429,37 @@ async fn audio_export_contains_the_selected_soundtrack_and_no_video() {
     assert_eq!(streams[0]["codec_name"], "mp3");
 }
 #[tokio::test]
+async fn m4a_and_opus_exports_fetch_only_the_separate_audio_track() {
+    let f = Fixture::new().await;
+    for (container, codec) in [("m4a", "aac"), ("opus", "opus")] {
+        let mut input = f.request("video.mp4", container);
+        input.media.as_mut().unwrap().audio_url = Some(format!("{}/audio.m4a", f.url));
+        let task = f.finish(input).await;
+        let result =
+            Command::new(std::env::var_os("FLUX_FFPROBE").unwrap_or_else(|| "ffprobe".into()))
+                .args(["-v", "error", "-show_streams", "-of", "json"])
+                .arg(task.destination)
+                .output()
+                .unwrap();
+        assert!(
+            result.status.success(),
+            "{}",
+            String::from_utf8_lossy(&result.stderr)
+        );
+        let info: serde_json::Value = serde_json::from_slice(&result.stdout).unwrap();
+        let streams = info["streams"].as_array().unwrap();
+        assert_eq!(streams.len(), 1);
+        assert_eq!(streams[0]["codec_name"], codec);
+    }
+    assert!(f
+        .files
+        .ranges
+        .lock()
+        .unwrap()
+        .iter()
+        .all(|(name, _)| name != "video.mp4"));
+}
+#[tokio::test]
 async fn hls_with_jpeg_segment_names_can_be_inspected_and_downloaded() {
     let f = Fixture::new().await;
     let mut input = f.request("disguised", "mp4");

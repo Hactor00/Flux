@@ -19,7 +19,7 @@
           "openssl-libs",
           "ffmpeg-free",
           "python3",
-          "nodejs",
+          "nodejs24",
           "xdg-utils"
         ],
         "files": {
@@ -28,6 +28,7 @@
           "/usr/lib/flux/libflux_torrent.so": "../target/release/libflux_torrent.so",
           "/usr/lib/flux/libtorrent-rasterbar.so.2.1": "../.tools/linux-package/libtorrent-rasterbar.so.2.1",
           "/usr/lib/flux/yt-dlp": "../.tools/linux-package/yt-dlp",
+          "/usr/lib/flux/node": "../.tools/linux-package/node",
           "/usr/share/licenses/flux/LICENSE": "../LICENSE",
           "/usr/share/licenses/flux/libtorrent-LICENSE": "../.tools/linux-package/libtorrent-LICENSE",
           "/usr/share/licenses/flux/TORRENT-THIRD-PARTY-NOTICES.txt": "../.tools/linux-package/TORRENT-THIRD-PARTY-NOTICES.txt",

@@ -9,7 +9,7 @@ reqwest = { path = "vendor/reqwest" }
 librqbit = { path = "vendor/librqbit" }
 
 [workspace.package]
-version = "2.7.0"
+version = "3.0.0"
 edition = "2021"
 license = "MIT"
 
@@ -23,6 +23,8 @@ uuid = { version = "1", features = ["v4", "serde"] }
 flux-core = { path = "crates/core" }
 
 [profile.release]
+opt-level = "s"
+panic = "abort"
 lto = "thin"
 codegen-units = 1
 strip = true

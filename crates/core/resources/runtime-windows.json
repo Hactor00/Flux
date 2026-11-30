@@ -1,0 +1,35 @@
+{
+  "media": {
+    "url": "https://github.com/Hactor00/Flux/releases/download/v3.0.0/Flux-3.0.0-media-windows-x64.zip",
+    "files": {
+      "ffmpeg.exe": "379825df96eaf76a8ce0e8c8ec6d2b798c402797c1f7c69b80d29be1c359e5f5",
+      "ffprobe.exe": "0de86255958176fb72d3ffb5c368e0223c96742b4d9a9fc3dae6165bdc05d75e",
+      "FFmpeg-LICENSE.txt": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30",
+      "libxml2-LICENSE.txt": "5d4873884a890122a4b9b20ad56ac6f7da1d796a5bfcf04a427970ac96217626",
+      "LAME-LICENSE.txt": "bfe4a52dc4645385f356a8e83cc54216a293e3b6f1cb4f79f5fc0277abf937fd"
+    }
+  },
+  "extractor": {
+    "url": "https://github.com/Hactor00/Flux/releases/download/v3.0.0/Flux-3.0.0-extractor-windows-x64.zip",
+    "files": {
+      "yt-dlp.exe": "622ed48023cac1daa52a3bf3a6ac38f03514de214b5f0fa069389fd0f6d17e5c",
+      "node.exe": "9a4eb5f1c29c6a2e93852ead46b999e284a6a5ca8bab4d4e241d587d025a52de",
+      "Node-LICENSE.txt": "148eacf7863ef4329224a29398623077200a27194aa075569faf4a0a85566ca5",
+      "yt-dlp-LICENSE.txt": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c",
+      "yt-dlp-THIRD-PARTY-LICENSES.txt": "510233b06ab5222b087d3384ac82ee3f369fde9991fb71e08175d88b72383584"
+    }
+  },
+  "torrent": {
+    "url": "https://github.com/Hactor00/Flux/releases/download/v3.0.0/Flux-3.0.0-torrent-windows-x64.zip",
+    "files": {
+      "FluxTorrentBridge.dll": "0a14b3966fc5a4f442c5abccef271f11c8c6cb42432bf79af5060b356ccbcf43",
+      "libtorrent-rasterbar.dll": "c9fae493228aa69affbbb6b32eb95d7d822f03dcf8319123fa0b916cb5f24e08",
+      "libssl-3-x64.dll": "8b71cd694f8edfbddc76674111278db6bcdcde0dcd63b99238420193848e6dbf",
+      "libcrypto-3-x64.dll": "97308feea369b305e562c0098638a1b02a06f52ee9fcc4b8cf3da362ff563cf4",
+      "libstdc++-6.dll": "b70223508ddf99b98bacfb9d1484e729dcb9922982137f842e601a969da7a17c",
+      "libgcc_s_seh-1.dll": "08ab5e874e7ec066a4cbd0edd09d31779d6ee4d857ed84033d6b93b0334856c4",
+      "libwinpthread-1.dll": "76cc52adfcdb8c800813b2ae8da42a908934eb1ee54ce8e9744fc8d703c76ee1",
+      "TORRENT-LICENSES.txt": "91f00d9c01f8786bc966e34777a5d4e2b376cf43be91266e0ce135d48842df43"
+    }
+  }
+}

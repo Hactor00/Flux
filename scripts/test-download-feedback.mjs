@@ -199,7 +199,11 @@ try {
       `Object.fromEntries([...document.querySelectorAll('.desktop-toolbar button')].map(b=>[b.textContent.trim(),!b.disabled]))`,
     );
   await select(base.filename);
-  let buttons = await actions();
+  let buttons;
+  await until(async () => {
+    buttons = await actions();
+    return buttons.Resume === false && buttons.Pause === false && buttons["Remove task"] === true;
+  });
   assert.equal(buttons.Resume, false);
   assert.equal(buttons.Pause, false);
   assert.equal(buttons["Remove task"], true);
@@ -208,7 +212,10 @@ try {
   );
   await until(async () => !(await actions())["Remove task"]);
   await select(media.request.filename);
-  buttons = await actions();
+  await until(async () => {
+    buttons = await actions();
+    return buttons.Resume === true && buttons.Pause === false;
+  });
   assert.equal(buttons.Resume, true);
   assert.equal(buttons.Pause, false);
   await main.evaluate(

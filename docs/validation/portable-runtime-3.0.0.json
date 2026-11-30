@@ -1,0 +1,16 @@
+{
+  "version": "3.0.0",
+  "passed": true,
+  "optional_components": [
+    "media",
+    "extractor",
+    "torrent"
+  ],
+  "verified_files": 18,
+  "portable_data": true,
+  "media_inspection": true,
+  "youtube_resolution": true,
+  "v2_torrent_metadata": true,
+  "requires_external_stack_override": false,
+  "local_paths_and_credentials_removed": true
+}

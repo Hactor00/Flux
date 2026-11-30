@@ -16,12 +16,13 @@ assert.equal(
 );
 const chrome = await json(".tools/hud-validation/chrome.json");
 const firefox = await Promise.all(
-  ["120.0", "157.0.1"].map((version) =>
+  ["120.0", "160.0"].map((version) =>
     json(`docs/validation/firefox-${version}.json`),
   ),
 );
 assert.equal(chrome.passed, true);
 for (const record of firefox) {
+  assert.equal(record.version, (await json("package.json")).version);
   assert.equal(record.passed, true);
   assert.equal(record.free_viewport_drag, true);
   assert.equal(record.panel_unclipped, true);

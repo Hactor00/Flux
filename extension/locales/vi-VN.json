@@ -131,7 +131,7 @@
   "collectionHint": "Gửi tối đa 500 mục trong danh sách phát hoặc kênh vào hàng đợi tải xuống Flux.",
   "showMediaButtons": "Hiện nút tải video",
   "updateAvailable": "Có phiên bản Flux mới:",
-  "extensionUpdateHelp": "Thay tiện ích cũ bằng ZIP mới từ GitHub. Tiện ích cài từ ZIP không tự cập nhật.",
+  "extensionUpdateHelp": "Tiện ích từ cửa hàng tự cập nhật sau phê duyệt. Với ZIP GitHub, tải ZIP mới, thay tiện ích đã giải nén rồi kết nối lại.",
   "desktopUpdateHelp": "Cập nhật Flux qua Cài đặt → Cập nhật hoặc GitHub.",
   "desktopRequired": "Không thể kết nối với ứng dụng Flux. Nếu đã cài, hãy mở Flux và kiểm tra Cài đặt → Tích hợp trình duyệt. Nếu chưa, tải ứng dụng miễn phí bên dưới.",
   "releaseDownloads": "Tải trên GitHub",
@@ -140,5 +140,8 @@
   "appearance": "Giao diện",
   "theme": "Chủ đề",
   "theme_dark": "Tối",
-  "theme_light": "Sáng"
+  "theme_light": "Sáng",
+  "about": "Giới thiệu",
+  "duplicate_download": "Đã có tệp cùng tên. Bản sao mới sẽ được lưu thành {{name}}.",
+  "portable_updates_help": "Bản cập nhật di động được xác minh và áp dụng trong thư mục này. Cài đặt và tệp tải xuống được giữ nguyên."
 }

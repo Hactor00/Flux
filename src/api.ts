@@ -65,7 +65,7 @@ export interface MediaOptions {
     audio_format_id?: string | null;
   } | null;
   segment_urls?: string[];
-  container: "mp4" | "mkv" | "mp3" | "mka";
+  container: "mp4" | "mkv" | "mp3" | "mka" | "m4a" | "opus";
   audio_url?: string | null;
   video_stream?: number | null;
   audio_stream?: number | null;
@@ -152,7 +152,7 @@ export interface ResolvedFormat {
   height: number | null;
   codec: string;
   size: number | null;
-  container: "mp4" | "mkv" | "mp3" | "mka";
+  container: "mp4" | "mkv" | "mp3" | "mka" | "m4a" | "opus";
   fps?: number | null;
   audio_only?: boolean;
   audio_codec?: string | null;
@@ -320,6 +320,9 @@ export interface UsageStatus {
   notice_version: string;
 }
 export const api = {
+  previewDestination: (filename: string, directory: string) => invoke<string>("preview_destination", {filename,directory}),
+  openProjectPage: () => invoke<void>("open_project_page"),
+  updatePortable: () => invoke<void>("update_portable"),
   statisticsStatus: () =>
     desktop
       ? invoke<UsageStatus>("statistics_status")

@@ -28,8 +28,8 @@ const records = Object.fromEntries(
       "browser-stores",
       "hud-repair",
       "firefox-120.0",
-      "firefox-157.0.1",
-      "firefox-157.0.1-store",
+      "firefox-160.0",
+      "firefox-160.0-store",
       "chrome-interception",
       "chrome-store-interception",
       "browser-onboarding",
@@ -57,12 +57,12 @@ for (const [name, record] of Object.entries(records)) {
 }
 if (
   !records.installer.installed_binary_hashes_verified ||
-  records.upgrade.from_version !== "2.6.5" ||
+  records.upgrade.from_version !== "2.7.0" ||
   !records.upgrade.history_preserved ||
   !records.upgrade.settings_preserved ||
   !records["surface-layout"].portal_resize_attached ||
   !records["download-feedback"].native_expand_collapse_fits ||
-  records["firefox-157.0.1-store"].extension_id !==
+  records["firefox-160.0-store"].extension_id !==
     "firefox@fluxdownload.org" ||
   records["chrome-store-interception"].extension_id !==
     "okimieponfbegjhmfdnnefnddofooipk" ||
@@ -113,21 +113,9 @@ const [extensionTests, uiTests] = counts;
 const hashes = {};
 for (const name of [
   "flux-desktop.exe",
-  "flux-cli.exe",
   "flux-native-host.exe",
-  "ffmpeg.exe",
-  "ffprobe.exe",
-  "yt-dlp.exe",
-  "node.exe",
   "libunwind.dll",
   "WebView2Loader.dll",
-  "FluxTorrentBridge.dll",
-  "libtorrent-rasterbar.dll",
-  "libssl-3-x64.dll",
-  "libcrypto-3-x64.dll",
-  "libstdc++-6.dll",
-  "libgcc_s_seh-1.dll",
-  "libwinpthread-1.dll",
 ]) {
   hashes[name] = await sha256(`target/release/${name}`);
 }
@@ -218,12 +206,13 @@ const report = {
   native_torrent_watch_window: records["torrent-watch-window"],
   browser_store_packages: records["browser-stores"],
   hud_repair: records["hud-repair"],
-  firefox: [records["firefox-120.0"], records["firefox-157.0.1"]],
+  firefox: [records["firefox-120.0"], records["firefox-160.0"]],
   firefox_lint: {
     summary: firefoxLint.summary,
     warnings: firefoxLint.warnings,
   },
   binary_sha256: hashes,
+  optional_tools: await json("crates/core/resources/runtime-windows.json"),
   signing: {
     workflow_configured: true,
     stage: "Unsigned build validation before optional SignPath submission",
@@ -233,12 +222,12 @@ const report = {
     "Native Windows sleep, hibernate and power-off were compiled and reviewed but not executed",
     "Physical OLE drops into third-party applications were not automated",
     "Silent clipboard persistence was tested without modifying the user clipboard",
-    "Historical external YouTube verification was not repeated",
+    "Live YouTube audio-only verification is recorded separately in live-media-3.0.0.json",
     "DRM, CAPTCHA, login challenges and opaque renewal APIs are not automatically solved",
     "Upstream reqwest HTTP/3 interface remains experimental and pinned",
     "This record covers Windows; Linux RPM and cross-platform results are recorded separately",
     "Live Debrid account entitlements were not tested; local provider HTTP contracts were tested",
-    "EV/OV certificate, SignPath and store credentials were not supplied",
+    "Authenticode publisher certificate and SignPath production signing are not configured; store review is independent",
     "A live GitHub update/install round trip was not run; signatures, checkpoints and NSIS installation were tested separately",
   ],
 };

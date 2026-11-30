@@ -131,7 +131,7 @@
   "collectionHint": "Send up to 500 playlist or channel items to the Flux download queue.",
   "showMediaButtons": "Show video download buttons",
   "updateAvailable": "New Flux version available:",
-  "extensionUpdateHelp": "Download the new extension ZIP from GitHub, replace the old extension and reconnect. ZIP installations do not update automatically.",
+  "extensionUpdateHelp": "Store extensions update automatically after approval. For a GitHub ZIP installation, download the new ZIP, replace the unpacked extension and reconnect.",
   "desktopUpdateHelp": "Update the Flux desktop app from Settings → Updates, or download the installer from GitHub.",
   "desktopRequired": "Could not connect to the Flux desktop app. If installed, open Flux and check Settings → Browser integration. Otherwise, download the free desktop app below.",
   "releaseDownloads": "Downloads on GitHub",
@@ -140,5 +140,8 @@
   "appearance": "Appearance",
   "theme": "Theme",
   "theme_dark": "Dark",
-  "theme_light": "Light"
+  "theme_light": "Light",
+  "about": "About",
+  "duplicate_download": "A file with this name already exists. A new copy will be saved as {{name}}.",
+  "portable_updates_help": "Portable updates are verified and applied in this folder. Settings and downloads are preserved."
 }

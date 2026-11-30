@@ -9,11 +9,12 @@
   "settings_window_verified": true,
   "top_menu_settings_verified": true,
   "seeding_accounts_updates_panels_verified": true,
+  "updater_resource_close_main_and_settings_verified": true,
   "start_timestamp_verified": true,
   "history_timestamp_verified": true,
   "completion_timestamp_persisted": true,
-  "task": "c3dbdf74-9f85-473d-8bf2-694b94d63e0d",
+  "task": "bbee19d8-7966-4990-bf03-4f0ebbe47a62",
   "sha256": "51510ba467b06c4f337190ef80336d0fb6b7ef8b2fd2cfb950147dedcf8a7dc1",
-  "time": "2026-10-15T13:29:51.461Z",
+  "time": "2026-11-30T17:35:14.417Z",
   "local_paths_and_credentials_removed": true
 }

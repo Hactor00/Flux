@@ -73,7 +73,29 @@ pub async fn resolve_with_session(
         is_provider_url(url),
         "Provider is not supported by this resolver"
     );
-    let output = run_resolver(url, &["--no-playlist"], credentials).await?;
+    let youtube = url::Url::parse(url)?.host_str().is_some_and(|host| {
+        host == "youtu.be" || host == "youtube.com" || host.ends_with(".youtube.com")
+    });
+    let output = if youtube && !credentials.is_empty() {
+        match run_resolver(url, &["--no-playlist"], &[]).await {
+            Ok(value) => value,
+            Err(error) => {
+                let message = error.to_string().to_ascii_lowercase();
+                if !message.contains("bot")
+                    && !message.contains("captcha")
+                    && ["sign in", "login", "age-restricted"]
+                        .iter()
+                        .any(|text| message.contains(text))
+                {
+                    run_resolver(url, &["--no-playlist"], credentials).await?
+                } else {
+                    return Err(error);
+                }
+            }
+        }
+    } else {
+        run_resolver(url, &["--no-playlist"], credentials).await?
+    };
     parse(&output)
 }
 struct CookieJar {
@@ -128,7 +150,9 @@ fn session_jar(url: &str, credentials: &[crate::BrowserCredentials]) -> Result<O
     if lines.is_empty() {
         return Ok(None);
     }
-    let directory = std::env::temp_dir().join(format!("flux-session-{}", uuid::Uuid::new_v4()));
+    let temporary = crate::default_data_directory()?.join("tmp");
+    std::fs::create_dir_all(&temporary)?;
+    let directory = temporary.join(format!("flux-session-{}", uuid::Uuid::new_v4()));
     #[cfg(unix)]
     {
         use std::os::unix::fs::DirBuilderExt;
@@ -157,11 +181,21 @@ async fn run_resolver(
     selection: &[&str],
     credentials: &[crate::BrowserCredentials],
 ) -> Result<Value> {
+    crate::runtime::ensure("yt-dlp").await?;
     static RESOLVERS: tokio::sync::Semaphore = tokio::sync::Semaphore::const_new(2);
     let _permit = tokio::time::timeout(Duration::from_secs(30), RESOLVERS.acquire())
         .await
         .context("Media resolver is busy")??;
     let mut command = crate::media::command("yt-dlp");
+    if let Some(root) = crate::portable::root() {
+        let temporary = root.join("Data/Flux/tmp");
+        std::fs::create_dir_all(&temporary)?;
+        command
+            .env("TEMP", &temporary)
+            .env("TMP", &temporary)
+            .arg("--cache-dir")
+            .arg(root.join("Data/Flux/cache/yt-dlp"));
+    }
     let jar = session_jar(url, credentials)?;
     if let Some(jar) = &jar {
         command.arg("--cookies").arg(&jar.path);
@@ -173,6 +207,9 @@ async fn run_resolver(
             "--skip-download",
             "--dump-single-json",
             "--no-warnings",
+            "--no-plugin-dirs",
+            "--format",
+            "bestvideo*+bestaudio/best",
             "--socket-timeout",
             "15",
             "--retries",

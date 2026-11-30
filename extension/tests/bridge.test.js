@@ -395,6 +395,7 @@ test("native bridge correlates responses and rejects all pending messages on dis
   const bridge = new NativeBridge();
   const first = bridge.request("list_page", { offset: 0, limit: 1 });
   const second = bridge.request("list_page", { offset: 1, limit: 1 });
+  await new Promise(resolve => setTimeout(resolve, 0));
   receive({
     version: 1,
     request_id: messages[1].request_id,
@@ -470,10 +471,12 @@ test("local disconnect rejects pending requests and late old-port events cannot 
   };
   const bridge = new NativeBridge();
   const first = bridge.request("list");
+  await new Promise(resolve => setTimeout(resolve, 0));
   bridge.disconnect();
   await assert.rejects(first, /connection closed/);
   assert.equal(bridge.connected, false);
   const second = bridge.request("list");
+  await new Promise(resolve => setTimeout(resolve, 0));
   ports[0].closed();
   assert.equal(bridge.connected, true);
   ports[1].receive({
@@ -484,4 +487,21 @@ test("local disconnect rejects pending requests and late old-port events cannot 
   });
   assert.deepEqual(await second, []);
   bridge.disconnect();
+});
+
+test("the Chromium integration switch blocks native requests and a pending connection", async () => {
+  let enabled = false;
+  let opened = 0;
+  globalThis.chrome = {
+    storage:{local:{async get(){return {integrationEnabled:enabled}}}},
+    runtime:{connectNative(){opened++; throw Error("Unexpected native connection")}},
+  };
+  const bridge = new NativeBridge();
+  await assert.rejects(bridge.request("list"), /Enable local Flux/);
+  assert.equal(opened,0);
+  enabled=true;
+  const pending = bridge.request("list");
+  bridge.disconnect();
+  await assert.rejects(pending,/connection closed/);
+  assert.equal(opened,0);
 });

@@ -17,12 +17,14 @@ for path in sorted(root.rglob('*')):
         notices.append(f'\n## {path.relative_to(root)}\n\n' + path.read_text(errors='replace'))
 Path('.tools/linux-package/TORRENT-THIRD-PARTY-NOTICES.txt').write_text('Flux native torrent dependencies\n' + '\n'.join(notices))
 PY
-curl --fail --location --retry 3 https://github.com/yt-dlp/yt-dlp/releases/download/2026.08.19/yt-dlp -o "$stage/yt-dlp"
-curl --fail --location --retry 3 https://github.com/yt-dlp/yt-dlp/releases/download/2026.08.19/SHA2-256SUMS -o "$stage/SHA2-256SUMS"
+curl --fail --location --retry 3 https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp -o "$stage/yt-dlp"
+curl --fail --location --retry 3 https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/SHA2-256SUMS -o "$stage/SHA2-256SUMS"
 (cd "$stage" && grep -E '  yt-dlp$' SHA2-256SUMS | sha256sum --check --strict)
-curl --fail --location --retry 3 https://raw.githubusercontent.com/yt-dlp/yt-dlp/2026.08.19/LICENSE -o "$stage/yt-dlp-LICENSE"
-curl --fail --location --retry 3 https://raw.githubusercontent.com/yt-dlp/yt-dlp/2026.08.19/THIRD_PARTY_LICENSES.txt -o "$stage/yt-dlp-THIRD-PARTY-LICENSES"
+curl --fail --location --retry 3 https://raw.githubusercontent.com/yt-dlp/yt-dlp/2026.11.23/LICENSE -o "$stage/yt-dlp-LICENSE"
+curl --fail --location --retry 3 https://raw.githubusercontent.com/yt-dlp/yt-dlp/2026.11.23/THIRD_PARTY_LICENSES.txt -o "$stage/yt-dlp-THIRD-PARTY-LICENSES"
 chmod 755 "$stage/yt-dlp"
+printf '#!/bin/sh\nexec /usr/bin/node-24 "$@"\n' > "$stage/node"
+chmod 755 "$stage/node"
 npm ci
 npm test
 export FLUX_REQUIRE_MEDIA_TESTS=1

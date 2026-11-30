@@ -19,6 +19,9 @@ $startupSnapshot = Join-Path $root 'startup.json'
 & "$PSScriptRoot/startup-test-state.ps1" -Mode Read | Set-Content -LiteralPath $startupSnapshot
 $previousLocalData = $env:LOCALAPPDATA
 $previousPath = $env:PATH
+$previousRuntimeArchive = $env:FLUX_RUNTIME_ARCHIVE
+$previousFfmpeg = $env:FLUX_FFMPEG
+$previousFfprobe = $env:FLUX_FFPROBE
 $keys = @(
     'HKCU:/Software/Google/Chrome/NativeMessagingHosts/io.flux.download',
     'HKCU:/Software/Microsoft/Edge/NativeMessagingHosts/io.flux.download',
@@ -31,12 +34,15 @@ foreach ($key in $keys) { if (Test-Path -LiteralPath $key) { $previousKeys[$key]
 $previousOwner = if (Test-Path -LiteralPath 'HKCU:/Software/Flux') { (Get-Item -LiteralPath 'HKCU:/Software/Flux').GetValue('BridgeDirectory') } else { $null }
 try {
     $env:LOCALAPPDATA = $localData
+    $env:FLUX_RUNTIME_ARCHIVE = Join-Path $workspace "release"
+    $env:FLUX_FFMPEG = $null
+    $env:FLUX_FFPROBE = $null
     $process = Start-Process -FilePath $installerPath -ArgumentList "/S /D=$installDirectory" -WindowStyle Hidden -PassThru -Wait
     if ($process.ExitCode -ne 0) { throw "Installer failed: $($process.ExitCode)" }
-    foreach ($name in @('flux-desktop.exe','flux-native-host.exe','flux-cli.exe','ffmpeg.exe','ffprobe.exe','yt-dlp.exe','node.exe','libunwind.dll','WebView2Loader.dll','FluxTorrentBridge.dll','libtorrent-rasterbar.dll','libssl-3-x64.dll','libcrypto-3-x64.dll','libstdc++-6.dll','libgcc_s_seh-1.dll','libwinpthread-1.dll','native-licenses/libtorrent-rasterbar/LICENSE','extension/manifest.json','extension-firefox/manifest.json','extension-firefox-modern/manifest.json')) {
+    foreach ($name in @('flux-desktop.exe','flux-native-host.exe','libunwind.dll','WebView2Loader.dll','native-licenses/libtorrent-rasterbar/LICENSE','extension/manifest.json','extension-firefox/manifest.json','extension-firefox-modern/manifest.json')) {
         if (-not (Test-Path -LiteralPath "$installDirectory/$name")) { throw "Installer omitted: $name" }
     }
-    foreach ($name in @('flux-desktop.exe','flux-native-host.exe','flux-cli.exe','ffmpeg.exe','ffprobe.exe','yt-dlp.exe','node.exe','libunwind.dll','WebView2Loader.dll','FluxTorrentBridge.dll','libtorrent-rasterbar.dll','libssl-3-x64.dll','libcrypto-3-x64.dll','libstdc++-6.dll','libgcc_s_seh-1.dll','libwinpthread-1.dll')) {
+    foreach ($name in @('flux-desktop.exe','flux-native-host.exe','libunwind.dll','WebView2Loader.dll')) {
         if ((Get-FileHash -LiteralPath "$installDirectory/$name").Hash -ne (Get-FileHash -LiteralPath "$workspace/target/release/$name").Hash) { throw "Installed executable differs from the current build: $name" }
     }
     foreach ($folder in 'extension','extension-firefox','extension-firefox-modern') {
@@ -47,7 +53,9 @@ try {
     $manifest = Get-Content -LiteralPath "$localData/Flux/native-host.json" -Raw | ConvertFrom-Json
     if ($manifest.path -ne "$installDirectory\flux-native-host.exe") { throw 'Installed host manifest has the wrong executable.' }
     foreach ($key in $keys) { $file = if ($key -like '*/Mozilla/*') {'io.flux.download.firefox.json'} else {'native-host.json'}; if ((Get-Item -LiteralPath $key).GetValue('') -ne "$localData\Flux\$file") { throw "Native host registry mismatch: $key" } }
-    # Prove bundled tools work without the developer toolchain on PATH.
+    # Plain transfers must work before optional tools are installed.
+    foreach ($name in @('ffmpeg.exe','node.exe','yt-dlp.exe','FluxTorrentBridge.dll','flux-cli.exe')) { if (Test-Path -LiteralPath "$installDirectory/$name") { throw "Light installer includes optional tool: $name" } }
+    if ((Get-Item -LiteralPath $installerPath).Length -gt 20MB) { throw 'Lightweight installer exceeds 20 MiB.' }
     $nodeExecutable = (Get-Command node.exe).Source
     $testBrowser = & "$PSScriptRoot/prepare-chrome-tests.ps1"
     & $nodeExecutable "$workspace/scripts/test-chrome-interception.mjs" $testBrowser "$installDirectory/extension" $installDirectory
@@ -83,14 +91,8 @@ try {
         if (-not $lockedHost.HasExited) { $lockedHost.Kill(); $lockedHost.WaitForExit() }
         $lockedHost.Dispose()
     }
-    if (Test-Path -LiteralPath "$workspace/.tools/firefox/geckodriver.exe") {
-        $legacyGecko = & "$PSScriptRoot/prepare-gecko-isolation.ps1" -Version '120.0'
-        node "$PSScriptRoot/test-firefox.mjs" $installDirectory $legacyGecko "$workspace/.tools/firefox/geckodriver.exe"
-        if ($LASTEXITCODE -ne 0) { throw 'Installed Firefox 120 integration failed.' }
-        $modernGecko = & "$PSScriptRoot/prepare-gecko-isolation.ps1" -Version '157.0.1'
-        node "$PSScriptRoot/test-firefox.mjs" $installDirectory $modernGecko "$workspace/.tools/firefox/geckodriver.exe" --modern
-        if ($LASTEXITCODE -ne 0) { throw 'Installed modern Firefox integration failed.' }
-    }
+    # Gecko exercises these exact binary hashes in the release browser checks.
+    # Installed Firefox identities and paths are verified above.
     $nodeExecutable = (Get-Command node.exe).Source
     $env:PATH = "$env:SystemRoot/System32;$env:SystemRoot"
     & $nodeExecutable "$workspace/scripts/test-browser-onboarding.mjs" $installDirectory
@@ -103,14 +105,14 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Installed adaptive media progress regression failed.' }
     & $nodeExecutable "$workspace/scripts/test-torrent-window.mjs" $installDirectory
     if ($LASTEXITCODE -ne 0) { throw 'Installed native torrent regression failed.' }
-    & "$installDirectory/ffmpeg.exe" -version | Select-Object -First 1
-    if ($LASTEXITCODE -ne 0) { throw 'Bundled FFmpeg failed.' }
-    & "$installDirectory/yt-dlp.exe" --version
-    if ($LASTEXITCODE -ne 0) { throw 'Bundled media extractor failed.' }
-    & "$installDirectory/node.exe" --version
-    if ($LASTEXITCODE -ne 0) { throw 'Bundled JavaScript runtime failed.' }
-    $encoders = & "$installDirectory/ffmpeg.exe" -hide_banner -encoders 2>&1 | Out-String
-    if ($LASTEXITCODE -ne 0 -or $encoders -notmatch 'libmp3lame') { throw 'Bundled MP3 encoder missing.' }
+    & "$workspace/.tools/package/ffmpeg.exe" -version | Select-Object -First 1
+    if ($LASTEXITCODE -ne 0) { throw 'Optional FFmpeg failed.' }
+    & "$workspace/.tools/package/yt-dlp.exe" --version
+    if ($LASTEXITCODE -ne 0) { throw 'Optional media extractor failed.' }
+    & "$workspace/.tools/package/node.exe" --version
+    if ($LASTEXITCODE -ne 0) { throw 'Optional JavaScript runtime failed.' }
+    $encoders = & "$workspace/.tools/package/ffmpeg.exe" -hide_banner -encoders 2>&1 | Out-String
+    if ($LASTEXITCODE -ne 0 -or $encoders -notmatch 'libmp3lame') { throw 'Optional MP3 encoder missing.' }
     $sentinel = "$localData/Flux/preserve-user-data.txt"
     Set-Content -LiteralPath $sentinel -Value 'User data must survive uninstall.'
     $startupKey = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey('Software\Microsoft\Windows\CurrentVersion\Run')
@@ -137,6 +139,9 @@ try {
     }
     $env:LOCALAPPDATA = $previousLocalData
     $env:PATH = $previousPath
+    $env:FLUX_RUNTIME_ARCHIVE = $previousRuntimeArchive
+    $env:FLUX_FFMPEG = $previousFfmpeg
+    $env:FLUX_FFPROBE = $previousFfprobe
     & "$PSScriptRoot/startup-test-state.ps1" -Mode Restore -Snapshot $startupSnapshot
     foreach ($key in $previousKeys.Keys) {
         New-Item -Path $key -Force | Out-Null

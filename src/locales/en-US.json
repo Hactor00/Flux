@@ -264,7 +264,7 @@
   "preview_not_ready": "Not enough readable video data yet. Try again later.",
   "refresh_preview": "Refresh preview",
   "preview_download_hint": "A frame from downloaded data. Availability depends on the video format.",
-  "portable_updates_help": "Portable updates open the download page. Close Flux and replace the App files; keep the Data folder.",
+  "portable_updates_help": "Portable updates are verified and applied in this folder. Settings and downloads are preserved.",
   "download_finished": "Download complete",
   "theme_system": "System",
   "compact_list": "Compact list",
@@ -283,5 +283,7 @@
   "usage_deletion_pending": "Sharing is off. Removal of previous records is pending an internet connection.",
   "usage_privacy": "What is shared?",
   "usage_privacy_text": "Only a random installation ID, UTC activity date, app version, operating system and notice version are sent to fluxdownload.org while the app is in use, at most once per day. No download links, filenames, contents, name or email are sent. Records are kept for 35 days. The host receives your IP and may log it. Turning sharing off requests deletion. This measures consenting installations, not exact people. Details and contact are in the privacy notice.",
-  "transparency": "Transparent appearance"
+  "transparency": "Transparent appearance",
+  "about": "About",
+  "duplicate_download": "A file with this name already exists. A new copy will be saved as {{name}}."
 }

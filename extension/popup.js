@@ -1,4 +1,4 @@
-import { getBrowserApi } from "./browser-api.js";
+import { getBrowserApi, isGecko, nativeAllowed } from "./browser-api.js";
 const api = getBrowserApi();
 import { localize, t } from "./i18n.js";
 import { isProviderUrl, isCollectionUrl, mediaKind } from "./shared.js";
@@ -36,6 +36,13 @@ function updateSelection() {
   );
 }
 function renderUpdate() {
+  const extensionLink = document.querySelector("#update-notice a");
+  const id = api.runtime.id;
+  extensionLink.href = id === "okimieponfbegjhmfdnnefnddofooipk"
+    ? "https://chromewebstore.google.com/detail/flux-download-manager/okimieponfbegjhmfdnnefnddofooipk"
+    : id === "firefox@fluxdownload.org"
+      ? "https://addons.mozilla.org/firefox/addon/flux-download-manager/"
+      : "https://github.com/Hactor00/Flux/releases/latest";
   const extensionOld =
     compareVersions(releaseVersion, api.runtime.getManifest().version) === 1;
   const desktopOld =
@@ -105,6 +112,45 @@ function item(name, detail, action) {
   return row;
 }
 
+function renderResolved(resolved, tab, parent) {
+  const card = document.createElement("section");
+  card.className = "media-choice";
+  const title = document.createElement("strong"); title.textContent = resolved.title || tab.title;
+  const quality = document.createElement("select"); quality.setAttribute("aria-label",t("quality"));
+  for (const [index,format] of resolved.formats.entries())
+    quality.add(new Option([format.audio_only ? t("audioTrack") : format.height ? `${format.height}p` : t("automatic"),format.container?.toUpperCase(),format.size ? `${(format.size/1048576).toFixed(1)} MB` : ""].filter(Boolean).join(" · "),String(index)));
+  const output = document.createElement("select"); output.setAttribute("aria-label",t("container"));
+  for (const format of ["mp4","mkv","mp3","m4a","opus","mka"]) output.add(new Option(format.toUpperCase(),format));
+  const audio = document.createElement("select"); audio.setAttribute("aria-label",t("audioTrack"));
+  audio.add(new Option(t("originalAudio"),""));
+  for (const [index,track] of (resolved.audio_tracks || []).entries()) audio.add(new Option([track.language,track.codec,track.bitrate ? `${Math.round(track.bitrate)} kb/s` : track.id].filter(Boolean).join(" · "),String(index)));
+  function update() {
+    const format = resolved.formats[Number(quality.value)];
+    for (const option of output.options) option.disabled = format.audio_only && ["mp4","mkv"].includes(option.value);
+    if (format.audio_only && ["mp4","mkv"].includes(output.value)) output.value = "mp3";
+    audio.hidden = format.audio_only || !resolved.audio_tracks?.length;
+  }
+  quality.addEventListener("change",update); update();
+  const start = document.createElement("button"); start.className = "primary"; start.textContent = t("start");
+  start.addEventListener("click",async () => {
+    start.disabled = true;
+    try {
+      const format = resolved.formats[Number(quality.value)];
+      const track = audio.value === "" ? null : resolved.audio_tracks?.[Number(audio.value)];
+      const container = output.value;
+      const audioOnly = ["mp3","m4a","opus","mka"].includes(container);
+      await send({type:"enqueue",url:audioOnly ? track?.url || format.audio_url || format.url : format.url,
+        options:{tabId:tab.id,referer:tab.url,filename:`${resolved.title || tab.title}.${container}`,nativeManifest:!!resolved.native_manifest,
+          media:{kind:format.kind || "file",container,video_stream:audioOnly ? null : format.video_stream ?? null,audio_stream:track?.index ?? format.audio_stream ?? null,audio_url:audioOnly ? null : track?.url || format.audio_url || null,
+            provider:resolved.captured ? null : {url:tab.url,format_id:format.id,audio_format_id:track?.id || null,height:format.height},
+            manifest_video_id:audioOnly ? null : format.manifest_video_id || null, manifest_audio_id:track?.manifest_id || format.manifest_audio_id || null}}});
+      document.getElementById("message").textContent = t("sentToDesktop");
+    } catch (error) { document.getElementById("message").textContent = error.message; }
+    finally { start.disabled = false; }
+  });
+  card.append(title,quality,output,audio,start); parent.append(card);
+}
+
 async function refresh() {
   const state = await send({ type: "status" });
   desktopVersion = state.desktop_version;
@@ -166,53 +212,17 @@ async function renderMedia(candidates, tab, parent) {
         tabId: tab.id,
         referer: tab.url,
       });
-      const videos = info.streams.filter(
-        (stream) => stream.codec_type === "video",
-      );
-      return (
-        videos.length
-          ? videos
-          : info.streams
-              .filter((stream) => stream.codec_type === "audio")
-              .slice(0, 1)
-      ).map((stream) => ({ source, stream }));
+      const tracks = info.streams.filter(stream => stream.codec_type === "audio");
+      return {title:tab.title,captured:true,formats:info.streams.filter(stream => ["video","audio"].includes(stream.codec_type)).map(stream => ({
+        id:String(stream.index),url:source.url,kind:source.kind,container:stream.codec_type === "audio" ? "mka" : "mp4",
+        height:stream.height,fps:stream.fps,codec:stream.codec_name,audio_only:stream.codec_type === "audio",
+        video_stream:stream.codec_type === "video" ? stream.index : null,
+        audio_stream:stream.codec_type === "audio" ? stream.index : tracks[0]?.index ?? null,
+      })),audio_tracks:tracks.map(track => ({id:String(track.index),url:source.url,index:track.index,language:track.language,codec:track.codec_name}))};
     }),
   );
-  const variants = results
-    .flatMap((result) => (result.status === "fulfilled" ? result.value : []))
-    .sort((a, b) => (b.stream.height || 0) - (a.stream.height || 0));
-  for (const { source, stream } of variants)
-    parent.append(
-      item(
-        tab.title || t("downloadMedia"),
-        [
-          stream.height ? `${stream.height}p` : t("automatic"),
-          stream.fps ? `${stream.fps.toFixed(2).replace(/\.00$/, "")} fps` : "",
-          stream.codec_name,
-        ]
-          .filter(Boolean)
-          .join(" · "),
-        () =>
-          send({
-            type: "enqueue",
-            url: source.url,
-            options: {
-              tabId: tab.id,
-              referer: tab.url,
-              filename:
-                (tab.title || "Media") +
-                (stream.codec_type === "audio" ? ".mp3" : ".mp4"),
-              media: {
-                container: stream.codec_type === "audio" ? "mp3" : "mp4",
-                video_stream:
-                  stream.codec_type === "video" ? stream.index : null,
-                audio_stream:
-                  stream.codec_type === "audio" ? stream.index : null,
-              },
-            },
-          }),
-      ),
-    );
+  const variants = results.filter(result => result.status === "fulfilled" && result.value.formats.length);
+  for (const result of variants) renderResolved(result.value,tab,parent);
   const failure = results.find((result) => result.status === "rejected");
   if (!variants.length && failure)
     document.getElementById("message").textContent = failure.reason.message;
@@ -285,6 +295,19 @@ for (const tab of document.querySelectorAll('[role="tab"]')) {
   });
 }
 const hudToggle = document.getElementById("show-media-buttons");
+const integrationToggle = document.getElementById("integration-enabled");
+integrationToggle.checked = await nativeAllowed(api);
+integrationToggle.addEventListener("change", async () => {
+  try {
+    if (integrationToggle.checked && isGecko(api)) {
+      const granted = await api.permissions.request({origins:["http://*/*","https://*/*"]});
+      if (!granted) { integrationToggle.checked = false; return; }
+      await api.storage.local.set({nativeConsent:true});
+    }
+    await api.storage.local.set({integrationEnabled:integrationToggle.checked});
+    await refresh();
+  } catch (error) { integrationToggle.checked = !integrationToggle.checked; document.getElementById("message").textContent = error.message; }
+});
 const preferences = await api.storage.local.get("showMediaButtons");
 hudToggle.checked = preferences.showMediaButtons ?? true;
 hudToggle.addEventListener("change", async () => {
@@ -414,43 +437,20 @@ try {
     const candidates = await send({ type: "candidates", tabId: tab.id });
     const parent = document.getElementById("media");
 
-    if (isProviderUrl(tab.url) && !isCollectionUrl(tab.url)) {
+    const tabUrl = new URL(tab.url);
+    const xFeed = /(^|\.)(x\.com|twitter\.com)$/.test(tabUrl.hostname) && !/\/status\/\d+/.test(tabUrl.pathname);
+    if (isProviderUrl(tab.url) && !isCollectionUrl(tab.url) && !xFeed) {
       parent.append(item(tab.title || t("downloadMedia"), t("inspecting")));
 
       const resolved = await send({
         type: "resolve",
         url: tab.url,
+        title:tab.title,
         tabId: tab.id,
       });
       parent.replaceChildren();
 
-      for (const format of resolved.formats)
-        parent.append(
-          item(
-            resolved.title,
-            `${format.height || ""}p · ${format.container.toUpperCase()}${format.size ? ` · ${(format.size / 1048576).toFixed(1)} MB` : ""}`,
-            () =>
-              send({
-                type: "enqueue",
-                url: format.url,
-                options: {
-                  tabId: tab.id,
-                  referer: tab.url,
-                  filename: resolved.title + "." + format.container,
-                  media: {
-                    provider: {
-                      url: tab.url,
-                      format_id: format.id,
-                      audio_format_id: null,
-                      height: format.height,
-                    },
-                    container: format.container,
-                    audio_url: format.audio_url,
-                  },
-                },
-              }),
-          ),
-        );
+      renderResolved(resolved,tab,parent);
     } else {
       await renderMedia(candidates, tab, parent);
       if (!parent.childElementCount)
@@ -466,7 +466,7 @@ try {
 } finally {
   const media = document.getElementById("media");
   document.getElementById("media-count").textContent =
-    media.querySelectorAll(".item button").length;
+    media.querySelectorAll(".item button,.media-choice button").length;
   if (!media.querySelector("button"))
     media.replaceChildren(empty("noMedia", "mediaHint"));
   if (!document.getElementById("links").childElementCount) renderLinks();

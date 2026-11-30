@@ -131,7 +131,7 @@
   "collectionHint": "Envía hasta 500 elementos de una lista o canal a la cola de descargas de Flux.",
   "showMediaButtons": "Mostrar botones de descarga de vídeo",
   "updateAvailable": "Nueva versión de Flux:",
-  "extensionUpdateHelp": "Sustituya la extensión por el nuevo ZIP de GitHub. Las instalaciones ZIP no se actualizan automáticamente.",
+  "extensionUpdateHelp": "Las extensiones de las tiendas se actualizan tras su aprobación. Para ZIP de GitHub, descarga el nuevo ZIP, sustituye la extensión descomprimida y reconecta.",
   "desktopUpdateHelp": "Actualice Flux desde Ajustes → Actualizaciones o desde GitHub.",
   "desktopRequired": "No se pudo conectar con Flux. Si ya está instalado, ábrelo y revisa Ajustes → Integración del navegador. Si no, descarga gratis la aplicación de escritorio a continuación.",
   "releaseDownloads": "Descargas en GitHub",
@@ -140,5 +140,8 @@
   "appearance": "Apariencia",
   "theme": "Tema",
   "theme_dark": "Oscuro",
-  "theme_light": "Claro"
+  "theme_light": "Claro",
+  "about": "Acerca de",
+  "duplicate_download": "Ya existe un archivo con este nombre. Se guardará una copia como {{name}}.",
+  "portable_updates_help": "Las actualizaciones portátiles se verifican y aplican en esta carpeta. Se conservan los ajustes y las descargas."
 }

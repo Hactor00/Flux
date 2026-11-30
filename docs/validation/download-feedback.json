@@ -1,0 +1,15 @@
+{
+  "version": "3.0.0",
+  "media_source_size_before_approval": true,
+  "native_expand_collapse_fits": true,
+  "compact_controls_verified": true,
+  "completion_window_once": true,
+  "completion_file_actions_visible": true,
+  "history_does_not_reopen": true,
+  "selection_empty_space": true,
+  "selection_escape": true,
+  "selection_filter": true,
+  "state_appropriate_actions": true,
+  "passed": true,
+  "local_paths_and_credentials_removed": true
+}

@@ -78,9 +78,10 @@ export function DownloadModal({
   const [expanded, setExpanded] = useState(false);
   const windowContent = useRef<HTMLDivElement>(null);
   useSurfaceSize(windowContent, visible);
-  const compact = mode === "single" || mode === "media";
+  const compact = mode === "single" || mode === "media" || mode === "torrent";
   const [url, setUrl] = useState(initialUrl);
   const [name, setName] = useState("");
+  const [duplicateName,setDuplicateName] = useState("");
   const [prefix, setPrefix] = useState("");
   const [prefixes, setPrefixes] = useState<string[]>(filenamePrefixHistory);
   const prefixList = useId();
@@ -120,6 +121,13 @@ export function DownloadModal({
   const inspectionGeneration = useRef(0);
   const providerUrl = proposal?.request.media?.provider?.url || url;
   const provider = providerSource(providerUrl);
+  useEffect(() => {
+    setDuplicateName("");
+    if (!visible || !desktop || !name || !directory || proposal) return;
+    let active = true;
+    const timer = setTimeout(() => { void api.previewDestination(name,directory).then(value => { if (active) setDuplicateName(value === name ? "" : value); }).catch(() => {}); },250);
+    return () => { active=false; clearTimeout(timer); };
+  },[visible,name,directory,proposal]);
   let prefixPreview = "";
   try {
     if (prefix && name)
@@ -396,7 +404,7 @@ export function DownloadModal({
                     .split(/\r?\n/)
                     .map((value) => value.trim())
                     .filter(Boolean),
-                  container: container as "mp4" | "mkv" | "mp3" | "mka",
+                  container: container as "mp4" | "mkv" | "mp3" | "mka" | "m4a" | "opus",
                   subtitles: extras.selected
                     .map(
                       (index) =>
@@ -407,7 +415,7 @@ export function DownloadModal({
                     )
                     .filter(Boolean),
                   subtitle_mode:
-                    ["mp3", "mka"].includes(container) &&
+                    ["mp3", "mka", "m4a", "opus"].includes(container) &&
                     extras.subtitleMode === "embed"
                       ? "external"
                       : extras.subtitleMode,
@@ -593,6 +601,7 @@ export function DownloadModal({
                   </strong>
                 </div>
               )}
+              {duplicateName && <p className="form-hint" role="status">{t("duplicate_download",{name:duplicateName})}</p>}
               <Tabs.Root
                 className="download-tabs"
                 value={mode}
@@ -602,7 +611,7 @@ export function DownloadModal({
                   setInspecting(false);
                   if (value === "media" && name)
                     setName(
-                      name.replace(/\.(m3u8|mpd|mp4|mkv|mp3|mka)$/i, "") +
+                      name.replace(/\.(m3u8|mpd|mp4|mkv|mp3|mka|m4a|opus)$/i, "") +
                         "." +
                         container,
                     );
@@ -712,7 +721,7 @@ export function DownloadModal({
                       {t("reset")}
                     </button>
                   )}
-                  <p className="form-hint">{t("torrent_source_hint")}</p>
+                  <p className="form-hint download-extra">{t("torrent_source_hint")}</p>
                   {!torrentPath && /^https?:\/\//i.test(url) && (
                     <div
                       className="torrent-intent"
@@ -741,8 +750,8 @@ export function DownloadModal({
                     </div>
                   )}
                   {!saveTorrentFile && !!sourceInfo?.files.length && (
-                    <section className="torrent-preflight">
-                      <h3>{t("torrent_files")}</h3>
+                    <details className="torrent-preflight">
+                      <summary>{t("torrent_files")} · {sourceInfo.files.length}</summary>
                       <p className="form-hint">{t("torrent_select_files")}</p>
                       <SelectionList
                         label={t("torrent_files")}
@@ -762,7 +771,7 @@ export function DownloadModal({
                           })
                         }
                       />
-                    </section>
+                    </details>
                   )}
                   {!saveTorrentFile &&
                     !sourceInfo?.files.length &&
@@ -771,7 +780,7 @@ export function DownloadModal({
                         {t("torrent_magnet_selection")}
                       </p>
                     )}
-                  <label>
+                  <label className="download-extra">
                     {t("torrent_folder")}
                     <input
                       required
@@ -901,7 +910,7 @@ export function DownloadModal({
                           onChange={(value) => {
                             setContainer(value);
                             setName(
-                              name.replace(/\.(mp4|mkv|mp3|mka)$/i, "") +
+                              name.replace(/\.(mp4|mkv|mp3|mka|m4a|opus)$/i, "") +
                                 "." +
                                 value,
                             );
@@ -910,6 +919,8 @@ export function DownloadModal({
                             { value: "mp4", label: "MP4" },
                             { value: "mkv", label: "MKV" },
                             { value: "mp3", label: "MP3" },
+                              { value: "m4a", label: "M4A" },
+                              { value: "opus", label: "Opus" },
                             { value: "mka", label: t("lossless_audio") },
                           ]}
                         />
@@ -931,7 +942,7 @@ export function DownloadModal({
                             onChange={(value) => {
                               setContainer(value);
                               setName(
-                                name.replace(/\.(mp4|mkv|mp3|mka)$/i, "") +
+                                name.replace(/\.(mp4|mkv|mp3|mka|m4a|opus)$/i, "") +
                                   `.${value}`,
                               );
                             }}
@@ -939,6 +950,8 @@ export function DownloadModal({
                               { value: "mp4", label: "MP4" },
                               { value: "mkv", label: "MKV" },
                               { value: "mp3", label: "MP3" },
+                              { value: "m4a", label: "M4A" },
+                              { value: "opus", label: "Opus" },
                               { value: "mka", label: t("lossless_audio") },
                             ]}
                           />
@@ -1040,7 +1053,7 @@ export function DownloadModal({
                     }
                     value={extras}
                     onChange={setExtras}
-                    audioOnly={["mp3", "mka"].includes(container)}
+                    audioOnly={["mp3", "mka", "m4a", "opus"].includes(container)}
                     lossless={container === "mka"}
                   />
                 </div>
@@ -1127,7 +1140,7 @@ export function DownloadModal({
                 </label>
               </div>
               {mode === "torrent" && (
-                <div className="form-grid">
+                <div className="form-grid download-extra">
                   <label>
                     {t("upload_limit")}
                     <input

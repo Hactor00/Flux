@@ -26,7 +26,7 @@ export function capturedMedia(task?: Task): ResolvedMedia | null {
   const media = task?.request.media;
   if (!task || !media?.provider) return null;
   return {
-    title: task.request.filename.replace(/\.(mp4|mkv|mp3|mka)$/i, ""),
+    title: task.request.filename.replace(/\.(mp4|mkv|mp3|mka|m4a|opus)$/i, ""),
     duration: media.duration_seconds || null,
     formats: [
       {

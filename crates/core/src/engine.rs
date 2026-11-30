@@ -193,7 +193,7 @@ impl Engine {
             })
             .await
             .context("Torrent inspection timed out")??;
-            files = crate::torrent::inspect_bytes(&bytes)?;
+            files = crate::torrent::inspect_bytes_with_runtime(&bytes).await?;
         }
         let mut size = metadata.total;
         if let Some(audio) = request
@@ -256,6 +256,7 @@ impl Engine {
             .into_iter()
             .find(|path| path.is_file())
             .context("No downloaded video data is available yet")?;
+        crate::runtime::ensure("ffmpeg").await?;
         let mut command = crate::media::command("ffmpeg");
         command
             .args([
@@ -1173,10 +1174,43 @@ impl Engine {
         self.observe_completion_tasks(&tasks).await?;
         Ok(tasks)
     }
+    pub async fn preview_destination(
+        &self,
+        filename: String,
+        directory: PathBuf,
+    ) -> Result<String> {
+        let request = DownloadRequest {
+            url: "https://preview.invalid/file".into(),
+            filename,
+            auto_rename: true,
+            ..Default::default()
+        };
+        model::validate(&request)?;
+        ensure!(
+            directory.is_absolute(),
+            "Download directory must be absolute"
+        );
+        let mut reserved = self
+            .0
+            .store
+            .destinations()
+            .await?
+            .into_iter()
+            .map(|path| destination_key(&path))
+            .collect();
+        let path = self
+            .reserve_destination(&directory, "preview", &request, &mut reserved)
+            .await?;
+        Ok(path
+            .file_name()
+            .context("Missing filename")?
+            .to_string_lossy()
+            .into_owned())
+    }
     async fn reserve_destination(
         &self,
         directory: &Path,
-        id: &str,
+        _id: &str,
         request: &DownloadRequest,
         reserved: &mut HashSet<String>,
     ) -> Result<PathBuf> {
@@ -1196,7 +1230,17 @@ impl Engine {
                 .extension()
                 .map(|value| format!(".{}", value.to_string_lossy()))
                 .unwrap_or_default();
-            destination = directory.join(format!("{stem}-{}{extension}", &id[..12]));
+            let mut ordinal = 2u32;
+            loop {
+                destination = directory.join(format!("{stem} ({ordinal}){extension}"));
+                if !reserved.contains(&destination_key(&destination))
+                    && !fs::try_exists(&destination).await?
+                {
+                    break;
+                }
+                ordinal += 1;
+                ensure!(ordinal <= 100000, "Too many files with this name");
+            }
         }
         ensure!(
             !fs::try_exists(&destination).await? && reserved.insert(destination_key(&destination)),
@@ -1623,6 +1667,9 @@ impl Engine {
             return Ok(false);
         };
         let provider = media.provider.clone().or_else(|| {
+            if task.request.browser_source.is_some() {
+                return None;
+            }
             // Upgrade saved 1.1 tasks using their original browser page, never a
             // random Referer on a non-provider download.
             let source = url::Url::parse(&task.request.url).ok()?;
@@ -1739,13 +1786,18 @@ impl Engine {
         }
         media.video_stream = None;
         media.audio_stream = None;
+        if matches!(media.container.as_str(), "mp3" | "mka" | "m4a" | "opus") {
+            if let Some(audio) = media.audio_url.take() {
+                task.request.url = audio;
+            }
+        }
         media.provider = Some(crate::MediaProvider {
             url: provider.url,
             format_id: Some(format.id.clone()),
             audio_format_id: provider.audio_format_id,
             height: format.height,
         });
-        task.total = if matches!(media.container.as_str(), "mp3" | "mka") {
+        task.total = if matches!(media.container.as_str(), "mp3" | "mka" | "m4a" | "opus") {
             None
         } else {
             format.size
@@ -1805,6 +1857,16 @@ impl Engine {
         }
         if crate::media::is_media(&task.request) {
             let renewable = self.refresh_provider(&mut task, &cancel).await?;
+            if let Some(media) =
+                task.request.media.as_mut().filter(|media| {
+                    matches!(media.container.as_str(), "mp3" | "mka" | "m4a" | "opus")
+                })
+            {
+                if let Some(audio) = media.audio_url.take() {
+                    task.request.url = audio;
+                    media.audio_stream = None;
+                }
+            }
             for attempt in 0..2 {
                 let stage = dir.join("media-output");
                 if fs::try_exists(&stage).await? {

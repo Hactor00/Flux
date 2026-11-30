@@ -264,7 +264,7 @@
   "preview_not_ready": "Aún no hay suficientes datos de vídeo legibles. Inténtalo más tarde.",
   "refresh_preview": "Actualizar vista previa",
   "preview_download_hint": "Un fotograma de los datos descargados. Depende del formato de vídeo.",
-  "portable_updates_help": "Las actualizaciones portables abren la página de descarga. Cierra Flux, sustituye los archivos de la aplicación y conserva la carpeta Data.",
+  "portable_updates_help": "Las actualizaciones portátiles se verifican y aplican en esta carpeta. Se conservan los ajustes y las descargas.",
   "download_finished": "Descarga completada",
   "theme_system": "Sistema",
   "compact_list": "Lista compacta",
@@ -283,5 +283,7 @@
   "usage_deletion_pending": "El envío está desactivado. Los datos anteriores se borrarán cuando haya conexión.",
   "usage_privacy": "¿Qué se comparte?",
   "usage_privacy_text": "Durante el uso se envían a fluxdownload.org, como máximo una vez al día, un identificador aleatorio de instalación, fecha UTC, versión de la app, sistema operativo y versión del aviso. No se envían enlaces, nombres de archivo, contenidos, nombres ni correos. Se conservan 35 días. El alojamiento recibe tu IP y puede registrarla. Al desactivar se solicita el borrado. Se cuentan instalaciones que aceptan, no personas exactas. Detalles y contacto en el aviso de privacidad.",
-  "transparency": "Apariencia transparente"
+  "transparency": "Apariencia transparente",
+  "about": "Acerca de",
+  "duplicate_download": "Ya existe un archivo con este nombre. Se guardará una copia como {{name}}."
 }

@@ -131,7 +131,7 @@
   "collectionHint": "プレイリストやチャンネルの最大500件をFluxのダウンロードキューに送信します。",
   "showMediaButtons": "動画のダウンロードボタンを表示",
   "updateAvailable": "Fluxの新しいバージョン：",
-  "extensionUpdateHelp": "GitHubの新しいZIPに入れ替えて再接続してください。ZIPからインストールした拡張機能は自動更新されません。",
+  "extensionUpdateHelp": "ストア版は承認後に自動更新されます。GitHub ZIP 版は新しい ZIP をダウンロードし、展開した拡張機能を置き換えて再接続してください。",
   "desktopUpdateHelp": "設定 → 更新からFluxを更新するか、GitHubからダウンロードしてください。",
   "desktopRequired": "Fluxデスクトップアプリに接続できません。インストール済みの場合はFluxを開き、設定 → ブラウザー連携で接続を確認してください。未インストールの場合は下から無料アプリをダウンロードしてください。",
   "releaseDownloads": "GitHubからダウンロード",
@@ -140,5 +140,8 @@
   "appearance": "外観",
   "theme": "テーマ",
   "theme_dark": "ダーク",
-  "theme_light": "ライト"
+  "theme_light": "ライト",
+  "about": "Fluxについて",
+  "duplicate_download": "同名のファイルがあります。新しいコピーを {{name}} として保存します。",
+  "portable_updates_help": "ポータブル版の更新は検証後にこのフォルダー内に適用されます。設定とダウンロードは保持されます。"
 }

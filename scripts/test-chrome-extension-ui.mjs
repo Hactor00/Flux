@@ -138,7 +138,7 @@ async function navigate(page, locale = "tr-TR", extra = "") {
   try {
     await until(() =>
       evaluate(
-        `document.getElementById('extension-version')?.textContent===${JSON.stringify(manifest.version)} && (document.body.classList.contains('options') ? document.querySelector('#language option')!==null : document.querySelector('#media .item button')!==null)`,
+        `document.getElementById('extension-version')?.textContent===${JSON.stringify(manifest.version)} && (document.body.classList.contains('options') ? document.querySelector('#language option')!==null : document.querySelector('#media .media-choice button')!==null)`,
       ),
     );
   } catch (error) {
@@ -165,10 +165,10 @@ const links=['https://files.test/alpha.zip','https://files.test/readme.pdf','htt
 window.chrome={runtime:{id:'fixture-extension',getManifest:()=>manifest,openOptionsPage:async()=>__calls.push({type:'options'}),sendMessage:async message=>{
 __calls.push(message);let result={};
 if(message.type==='dictionary')result=dictionaries[values.locale];
-if(message.type==='status')result={connected:!parameters.has('offline'),desktop_version:'2.5.0',tasks:[{destination:'C:/Downloads/Archive.zip',request:{},status:'running'}],outbox:[]};
+if(message.type==='status')result={connected:!parameters.has('offline'),desktop_version:manifest.version,tasks:[{destination:'C:/Downloads/Archive.zip',request:{},status:'running'}],outbox:[]};
 if(message.type==='release-update')result='2.4.4';
 if(message.type==='candidates')result=[{url:'https://files.test/video.mp4',kind:'file',contentType:'video/mp4',seenAt:1}];
-if(message.type==='inspect')result={streams:[{codec_type:'video',height:1080,index:0,codec_name:'h264',fps:30},{codec_type:'video',height:720,index:1,codec_name:'h264',fps:30}]};
+if(message.type==='inspect')result={streams:[{codec_type:'video',height:1080,index:0,codec_name:'h264',fps:30},{codec_type:'video',height:720,index:1,codec_name:'h264',fps:30},{codec_type:'audio',index:2,codec_name:'aac'}]};
 return {ok:true,result};}},i18n:{getMessage:key=>dictionaries[values.locale]?.[key]||'',getUILanguage:()=>values.locale},
 storage:{onChanged:{addListener:fn=>__changes.push(fn)},local:{get:async key=>typeof key==='string'?{[key]:values[key]}:{...values},set:async update=>{const changes=Object.fromEntries(Object.entries(update).map(([key,newValue])=>[key,{newValue,oldValue:values[key]}]));Object.assign(values,update);localStorage.setItem('fixture-settings',JSON.stringify(values));for(const listener of __changes)listener(changes,'local');}},session:{get:async()=>({'links:7':links})}},
 tabs:{query:async()=>[{id:7,url:'https://film.test/watch',title:'A film from the active page'}],sendMessage:async()=>{}},permissions:{request:async()=>true}};
@@ -212,6 +212,13 @@ try {
     true,
   );
   await screenshot("popup-dark.png");
+  await evaluate("document.querySelectorAll('#media .media-choice select')[1].value='m4a'");
+  await click("#media .media-choice button");
+  await until(() => evaluate("__calls.some(call=>call.type==='enqueue'&&call.options?.media?.container==='m4a')"));
+  const audioOutput = await evaluate("__calls.find(call=>call.type==='enqueue'&&call.options?.media?.container==='m4a').options.media");
+  assert.equal(audioOutput.video_stream, null);
+  assert.equal(audioOutput.audio_stream, 2);
+  assert.equal(audioOutput.provider, null);
   await click("#tab-links");
   assert.equal(
     await evaluate("document.querySelector('#links-section').hidden"),
@@ -337,6 +344,7 @@ try {
     version: manifest.version,
     locales: languages.length,
     popup_tabs: true,
+    audio_output_selection: true,
     batch_selection: true,
     url_handoff: true,
     hud_preference: true,

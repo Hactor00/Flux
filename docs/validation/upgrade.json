@@ -1,0 +1,11 @@
+{
+  "file_hash_preserved": true,
+  "installer_sha256": "a13fc858ae0db09fa4be987600c10749e225da37fdaebbbf5f9787afbacefd33",
+  "passed": true,
+  "from_version": "2.7.0",
+  "version": "3.0.0",
+  "history_preserved": true,
+  "firefox_identities_registered": true,
+  "settings_preserved": true,
+  "local_paths_and_credentials_removed": true
+}

@@ -408,7 +408,7 @@ test("film choices use verified resolutions and exclude UI sounds and TS fragmen
     f.close();
   }
 });
-test("YouTube HUD uses resolved video and its actual audio when MP3 is selected", async () => {
+test("YouTube audio-only uses the actual audio URL without downloading the video", async () => {
   const f = await fixture({
     url: "https://www.youtube.com/watch?v=fixture",
     candidates: [
@@ -444,11 +444,8 @@ test("YouTube HUD uses resolved video and its actual audio when MP3 is selected"
     shadow.querySelector(".download").click();
     await until(() => f.calls.some((call) => call.type === "enqueue"));
     const capture = f.calls.find((call) => call.type === "enqueue");
-    assert.equal(capture.url, "https://video.test/content");
-    assert.equal(
-      capture.options.media.audio_url,
-      "https://audio.test/soundtrack",
-    );
+    assert.equal(capture.url, "https://audio.test/soundtrack");
+    assert.equal(capture.options.media.audio_url, null);
     assert.equal(capture.options.media.container, "mp3");
     assert.equal(capture.options.filename, "Real YouTube Video.mp3");
     assert.deepEqual(
@@ -477,6 +474,20 @@ const resolvedFixture = {
     },
   ],
 };
+
+test("X home HUD resolves the selected video's post instead of passing x.com/home to the extractor", async () => {
+  const f = await fixture({url:"https://x.com/home",html:'<!doctype html><title>X video</title><article><a href="https://x.com/test/status/123456">Post</a><video poster="https://pbs.twimg.com/ext_tw_video_thumb/789/pu/img/frame.jpg"></video></article>',resolved:resolvedFixture});
+  try {
+    f.roots[0].querySelector('.main').click();
+    await until(() => !f.roots[0].querySelector('.download').disabled);
+    const request=f.calls.find(x=>x.type==='resolve');
+    assert.equal(request.url,'https://x.com/test/status/123456');
+    assert.equal(request.mediaId,'789');
+    f.roots[0].querySelector('.download').click();
+    await until(() => f.calls.some(x=>x.type==='enqueue'));
+    assert.equal(f.calls.find(x=>x.type==='enqueue').options.media.provider.url,'https://x.com/test/status/123456');
+  } finally { f.close(); }
+});
 test("Chromium and Gecko HUDs remain open until desktop confirmation and display handoff failures", async () => {
   for (const gecko of [false, true]) {
     let release;

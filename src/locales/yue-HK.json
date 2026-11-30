@@ -264,7 +264,7 @@
   "preview_not_ready": "暫時未有足夠可讀取嘅影片資料，請稍後再試。",
   "refresh_preview": "更新預覽",
   "preview_download_hint": "已下載資料嘅畫面，能否預覽視乎影片格式。",
-  "portable_updates_help": "便攜版更新會開啟下載頁面。請關閉 Flux，更換程式檔案並保留 Data 資料夾。",
+  "portable_updates_help": "可攜版更新經驗證後會在此資料夾內安裝，設定和下載內容會保留。",
   "download_finished": "下載完成",
   "theme_system": "跟隨系統",
   "compact_list": "精簡清單",
@@ -283,5 +283,7 @@
   "usage_deletion_pending": "已停止分享。連線後會刪除之前嘅記錄。",
   "usage_privacy": "會分享乜嘢資料？",
   "usage_privacy_text": "使用程式時，每日最多向 fluxdownload.org 傳送一次隨機安裝識別碼、UTC 活動日期、程式版本、作業系統同告知版本。唔會傳送下載連結、檔案名、內容、姓名或電郵。記錄保留 35 日。主機供應商會收到 IP 位址，並可能記錄。關閉分享會要求刪除記錄。統計嘅係同意分享嘅安裝數，唔係準確人數。詳情同聯絡資料請睇私隱告知。",
-  "transparency": "半透明外觀"
+  "transparency": "半透明外觀",
+  "about": "關於",
+  "duplicate_download": "同名檔案已存在。新副本將儲存為 {{name}}。"
 }

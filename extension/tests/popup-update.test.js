@@ -46,7 +46,7 @@ test("popup shows actionable extension/desktop updates and the desktop installat
   await import("../popup.js");
   assert.equal(document.getElementById("update-notice").hidden, false);
   assert.match(document.getElementById("update-title").textContent, /2\.4\.2/);
-  assert.match(document.getElementById("update-help").textContent, /ZIP/);
+  assert.match(document.getElementById("update-help").textContent, /Store extensions.*ZIP/);
   assert.match(document.getElementById("update-help").textContent, /Settings/);
   assert.equal(document.getElementById("desktop-install-help").hidden, false);
   const downloadButton = document.querySelector(

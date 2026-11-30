@@ -17,6 +17,7 @@ import {
   Save,
   Monitor,
   BarChart3,
+  Info,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { open } from "@tauri-apps/plugin-dialog";
@@ -29,6 +30,7 @@ import { SeedingRules } from "./SeedingRules";
 import { BrowserIntegrationSettings } from "./BrowserIntegration";
 import { TorrentWatchSettings } from "./TorrentWatchSettings";
 import { UsageStatistics } from "./UsageStatistics";
+import packageInfo from "../../package.json";
 export function SettingsModal({
   visible,
   onClose,
@@ -46,6 +48,7 @@ export function SettingsModal({
   const [notice, setNotice] = useState("");
   const [section, setSection] = useState("language");
   const sections = [
+    { key:"about",title:"about",icon:<Info size={17} /> },
     {
       key: "language",
       title: "appearance",
@@ -173,6 +176,16 @@ export function SettingsModal({
               </Tabs.Content>
               <Tabs.Content value="updates">
                 <Updater />
+              </Tabs.Content>
+              <Tabs.Content value="about">
+                <div className="about-card">
+                  <h2>Flux <span className="muted">{packageInfo.version}</span></h2>
+                  <p>MIT · Rıza Altıner</p>
+                  <div className="dialog-actions">
+                    <button className="secondary" onClick={() => void api.openProjectPage().catch(e => onError(String(e)))}>fluxdownload.org ↗</button>
+                    <button className="secondary" onClick={() => void api.openReleasePage().catch(e => onError(String(e)))}>GitHub ↗</button>
+                  </div>
+                </div>
               </Tabs.Content>
               <Tabs.Content value="usage">
                 <UsageStatistics />

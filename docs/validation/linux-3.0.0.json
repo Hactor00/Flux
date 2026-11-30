@@ -1,0 +1,8 @@
+{
+  "version": "3.0.0",
+  "run_id": "46454322676",
+  "source_commit": "e889391537a0cf4fe7e29c7195ce0a122e6cbc91",
+  "package_sha256": "b1c4c8e3db6d2232f7be8941969c41d782d03833f97427610455d5b52e0ea1e5",
+  "passed": true,
+  "local_paths_and_credentials_removed": true
+}

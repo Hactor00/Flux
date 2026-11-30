@@ -13,7 +13,7 @@ import {
 } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
-import { randomUUID } from "node:crypto";
+import { randomUUID, createHash } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 import { DesktopDriver } from "./desktop-driver.mjs";
 
@@ -30,7 +30,7 @@ if (!probeExecutable) {
     probeExecutable = bundledProbe;
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
-    probeExecutable = "ffprobe";
+    probeExecutable = resolve(".tools/package/ffprobe.exe");
   }
 }
 const suite = process.argv.includes("--suite");
@@ -369,6 +369,14 @@ try {
     video.streams.some((stream) => stream.codec_type === "video") &&
       video.streams.some((stream) => stream.codec_type === "audio"),
   );
+  if (process.env.FLUX_RUNTIME_ARCHIVE && !process.env.FLUX_FFMPEG) {
+    const manifest = JSON.parse(await readFile("crates/core/resources/runtime-windows.json","utf8"));
+    const version = JSON.parse(await readFile("package.json","utf8")).version;
+    for (const [name,hash] of Object.entries(manifest.media.files)) {
+      const bytes = await readFile(join(data,"runtime",version,"media",name));
+      assert.equal(createHash("sha256").update(bytes).digest("hex"),hash);
+    }
+  }
   const report = {
     passed: true,
     native_ipc: true,

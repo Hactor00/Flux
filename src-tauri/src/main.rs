@@ -4,6 +4,7 @@ mod file_drag;
 mod install;
 mod integration;
 mod localization;
+mod portable_update;
 mod power;
 mod shutdown;
 mod startup;
@@ -66,6 +67,13 @@ fn quit(app: &tauri::AppHandle) {
     });
 }
 fn main() {
+    // Media parsing and muxing futures need room on Windows' small default worker stacks.
+    let runtime = tokio::runtime::Builder::new_multi_thread()
+        .enable_all()
+        .thread_stack_size(8 * 1024 * 1024)
+        .build()
+        .expect("Flux runtime startup failed");
+    tauri::async_runtime::set(runtime.handle().clone());
     if std::env::args().any(|argument| argument == "--shutdown") {
         if let Err(error) = shutdown::request() {
             eprintln!("Graceful shutdown failed: {error}");
@@ -131,6 +139,9 @@ fn main() {
             desktop::torrent_watch_report,
             desktop::runtime_platform,
             desktop::installation_mode,
+            desktop::preview_destination,
+            desktop::open_project_page,
+            portable_update::update_portable,
             desktop::open_release_page,
             desktop::inspect_collection,
             desktop::save_settings,

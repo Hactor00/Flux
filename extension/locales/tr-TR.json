@@ -131,7 +131,7 @@
   "collectionHint": "Oynatma listesindeki veya kanaldaki en fazla 500 öğeyi Flux indirme kuyruğuna gönderin.",
   "showMediaButtons": "Video indirme düğmelerini göster",
   "updateAvailable": "Yeni Flux sürümü var:",
-  "extensionUpdateHelp": "GitHub’dan yeni eklenti ZIP’ini indirip eski eklentinin yerine kurun ve yeniden bağlanın. ZIP ile kurulan eklentiler otomatik güncellenmez.",
+  "extensionUpdateHelp": "Mağaza eklentileri onaydan sonra otomatik güncellenir. GitHub ZIP kurulumunda yeni ZIP’i indirip açılmış eklentiyi değiştirin ve yeniden bağlanın.",
   "desktopUpdateHelp": "Flux uygulamasını Ayarlar → Güncellemeler bölümünden güncelleyin veya GitHub’dan yeni kurulumu indirin.",
   "desktopRequired": "Flux masaüstü uygulamasına bağlanılamadı. Kuruluysa Flux’u açıp Ayarlar → Tarayıcı bütünleştirmesi bölümünden bağlantıyı kontrol edin. Kurulu değilse ücretsiz uygulamayı aşağıdan indirin.",
   "releaseDownloads": "GitHub’dan indir",
@@ -140,5 +140,8 @@
   "appearance": "Görünüm",
   "theme": "Tema",
   "theme_dark": "Koyu",
-  "theme_light": "Açık"
+  "theme_light": "Açık",
+  "about": "Hakkında",
+  "duplicate_download": "Aynı adlı dosya zaten var. Yeni kopya {{name}} olarak kaydedilecek.",
+  "portable_updates_help": "Portable güncellemeler doğrulanıp bu klasöre uygulanır. Ayarlarınız ve indirmeleriniz korunur."
 }

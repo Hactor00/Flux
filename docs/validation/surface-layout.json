@@ -1,5 +1,5 @@
 {
-  "version": "2.7.0",
+  "version": "3.0.0",
   "passed": true,
   "locales": 20,
   "portal_resize_attached": true,
@@ -17,5 +17,6 @@
     "confirm",
     "main"
   ],
-  "scope": "Production UI in isolated Chromium with fixture native IPC; native geometry is checked separately."
+  "scope": "Production UI in isolated Chromium with fixture native IPC; native geometry is checked separately.",
+  "local_paths_and_credentials_removed": true
 }

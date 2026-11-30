@@ -169,7 +169,7 @@ async fn main() -> Result<()> {
             tokio::spawn(async move {
                 let _permit = permit;
                 let result = tokio::time::timeout(
-                    Duration::from_secs(120),
+                    Duration::from_secs(485),
                     forward(&data, request, &startup, &presence),
                 )
                 .await;

@@ -1,15 +1,15 @@
 {
-  "version": "2.3.0",
-  "time": "2026-10-15T13:32:04.329Z",
+  "version": "3.0.0",
+  "time": "2026-11-30T17:37:58.070Z",
   "passed": true,
-  "source_sha256": "8d57a1cbc34df8af5f7674ef4fd493a620dd7593f8184f5cccfa5edb48dc678c",
-  "extension_tests": 63,
-  "ui_data_tests": 15,
+  "source_sha256": "dc96f513cbb6cbb64f4222f9a3c01a47ba1b71267e1e38c315d13b141169a4fa",
+  "extension_tests": 76,
+  "ui_data_tests": 24,
   "frontend_build": "Strict TypeScript and Vite production build passed",
   "locales": 20,
-  "locale_keys": 237,
+  "locale_keys": 287,
   "chrome": {
-    "version": "Chrome/154.0.8037.98",
+    "version": "Chrome/158.0.8127.89",
     "scope": "Production HUD source and real native browser layout with an isolated bridge fixture",
     "passed": true,
     "free_viewport_drag": true,
@@ -33,7 +33,7 @@
       "registry_restoration_verified": true
     },
     {
-      "version": "157.0.1",
+      "version": "160.0",
       "installed_extension": true,
       "passed": true,
       "native_framing": true,

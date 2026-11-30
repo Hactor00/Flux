@@ -12,9 +12,11 @@ $prepared = @($jobs.jobs | ForEach-Object { $_.steps } | Where-Object { $_.name 
 if ($prepared.Count -ne 1) { throw 'Candidate compilation was not successful.' }
 git fetch --no-tags --depth=1 origin $candidate.head_sha
 if ($LASTEXITCODE -ne 0) { throw 'Candidate source is unavailable.' }
-$paths = @('crates','src','src-tauri','extension','extension-firefox','native','vendor','.cargo','Cargo.toml','Cargo.lock','package.json','package-lock.json','scripts/build-torrent-runtime.ps1','scripts/prepare-torrent-runtime.py','scripts/build-extensions.mjs','scripts/prepare-release.ps1','scripts/build-release.ps1','scripts/build-media-runtime.sh','scripts/prepare-extractor.ps1')
+$paths = @('crates','src','src-tauri','extension','extension-firefox','native','vendor','.cargo','Cargo.toml','Cargo.lock','package.json','package-lock.json','scripts/build-torrent-runtime.ps1','scripts/prepare-torrent-runtime.py','scripts/build-extensions.mjs','scripts/prepare-release.ps1','scripts/build-release.ps1','scripts/build-media-runtime.sh','scripts/prepare-extractor.ps1','scripts/package-runtime.ps1','scripts/export-release.ps1','scripts/portable-launcher.rs')
 $installerSources = @('src-tauri/installer-hooks.nsh','src-tauri/stop-browser-hosts.ps1')
 $installerExclusions = @($installerSources | ForEach-Object { ":(exclude)$_" })
+$installerExclusions += ':(exclude)src-tauri/tauri.linux.conf.json'
+$installerExclusions += ':(exclude)scripts/export-release.ps1'
 git diff --quiet $candidate.head_sha HEAD -- @paths @installerExclusions
 if ($LASTEXITCODE -ne 0) { throw 'Runtime or build sources changed; compile new packages instead.' }
 git diff --quiet $candidate.head_sha HEAD -- @installerSources
@@ -47,7 +49,7 @@ $extracted = Join-Path $workspace ('.tools/candidate-runtime-' + [guid]::NewGuid
 if (-not ([IO.Path]::GetFullPath($extracted)).StartsWith($workspace + [IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)) { throw 'Candidate staging escaped the workspace.' }
 Expand-Archive -LiteralPath "$workspace/release/Flux-$version-windows-x64.zip" -DestinationPath $extracted
 $portable = Join-Path $extracted "Flux-$version-windows-x64"
-foreach ($name in 'flux-desktop.exe','flux-cli.exe','flux-native-host.exe','ffmpeg.exe','ffprobe.exe','yt-dlp.exe','node.exe','WebView2Loader.dll','FluxTorrentBridge.dll') {
+foreach ($name in 'flux-desktop.exe','flux-native-host.exe','libunwind.dll','WebView2Loader.dll') {
     if (-not (Test-Path -LiteralPath (Join-Path $portable $name) -PathType Leaf)) { throw "Candidate omitted $name" }
 }
 New-Item -ItemType Directory -Force target/release,target/debug,.tools/package,target/release/bundle/nsis | Out-Null
@@ -56,6 +58,17 @@ foreach ($entry in Get-ChildItem -LiteralPath $portable) {
     Copy-Item -LiteralPath $entry.FullName -Destination "$workspace/target/release" -Recurse -Force
     if ($entry.Name -notin @('README.md','README.tr.md','docs')) { Copy-Item -LiteralPath $entry.FullName -Destination "$workspace/.tools/package" -Recurse -Force }
 }
+foreach ($group in 'media','extractor','torrent') {
+    Expand-Archive -LiteralPath "$workspace/release/Flux-$version-$group-windows-x64.zip" -DestinationPath "$workspace/.tools/package" -Force
+}
+foreach ($entry in Get-ChildItem -LiteralPath "$workspace/.tools/package" -File | Where-Object Extension -in '.exe','.dll') {
+    Copy-Item -LiteralPath $entry.FullName -Destination "$workspace/target/release" -Force
+    if ($entry.Extension -eq '.dll') { Copy-Item -LiteralPath $entry.FullName -Destination "$workspace/target/debug" -Force }
+}
+$sourceArchive = [IO.Compression.ZipFile]::OpenRead("$workspace/release/Flux-$version-source.zip")
+try { [IO.Compression.ZipFileExtensions]::ExtractToFile($sourceArchive.GetEntry('crates/core/resources/runtime-windows.json'), "$workspace/crates/core/resources/runtime-windows.json", $true) } finally { $sourceArchive.Dispose() }
+cargo build --locked --release -p flux-cli
+if ($LASTEXITCODE -ne 0) { throw 'Matching profile verification CLI build failed.' }
 if (Test-Path -LiteralPath "$workspace/release/Flux-$version-media-source.zip") {
     Expand-Archive -LiteralPath "$workspace/release/Flux-$version-media-source.zip" -DestinationPath "$workspace/.tools/package/media-source" -Force
 }

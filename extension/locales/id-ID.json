@@ -131,7 +131,7 @@
   "collectionHint": "Kirim hingga 500 item playlist atau kanal ke antrean unduhan Flux.",
   "showMediaButtons": "Tampilkan tombol unduh video",
   "updateAvailable": "Versi Flux baru tersedia:",
-  "extensionUpdateHelp": "Ganti ekstensi lama dengan ZIP baru dari GitHub. Pemasangan ZIP tidak diperbarui otomatis.",
+  "extensionUpdateHelp": "Ekstensi toko diperbarui otomatis setelah disetujui. Untuk ZIP GitHub, unduh ZIP baru, ganti ekstensi yang diekstrak lalu hubungkan kembali.",
   "desktopUpdateHelp": "Perbarui Flux lewat Pengaturan → Pembaruan atau GitHub.",
   "desktopRequired": "Tidak dapat terhubung ke aplikasi desktop Flux. Jika sudah terpasang, buka Flux dan periksa Pengaturan → Integrasi browser. Jika belum, unduh aplikasi gratis di bawah.",
   "releaseDownloads": "Unduh di GitHub",
@@ -140,5 +140,8 @@
   "appearance": "Tampilan",
   "theme": "Tema",
   "theme_dark": "Gelap",
-  "theme_light": "Terang"
+  "theme_light": "Terang",
+  "about": "Tentang",
+  "duplicate_download": "File dengan nama ini sudah ada. Salinan baru disimpan sebagai {{name}}.",
+  "portable_updates_help": "Pembaruan portabel diverifikasi dan diterapkan di folder ini. Pengaturan dan unduhan tetap tersimpan."
 }
